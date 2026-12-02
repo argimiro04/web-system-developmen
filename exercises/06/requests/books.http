@@ -1,88 +1,175 @@
-# Peticiones de prueba de la Books API (extensión REST Client de VS Code).
-# Arranca el servidor con "npm run dev" y pulsa "Send Request" encima de cada una.
-# Los datos viven en memoria: al reiniciar el servidor vuelven los 3 libros iniciales.
+# Peticiones de prueba del ejercicio 06 (extensión REST Client de VS Code).
+# Antes de empezar: Postgres arrancado (docker start books-db), npm run seed y npm run dev.
+# Se supone que la tabla está recién sembrada: ids 1, 2 y 3. Ejecutarlas de arriba abajo.
 
 @baseUrl = http://localhost:3000
 
-### 1. Listar todos los libros → 200 + array
+### ───────────── GET ─────────────
+
+### GET todos los libros → 200 + array con los 3 libros del seed
 GET {{baseUrl}}/books
 
-### 2. Obtener un libro que existe → 200 + libro
+### GET un libro existente → 200 + { id: 1, title: "Clean Code", ... }
 GET {{baseUrl}}/books/1
 
-### 3. Obtener un libro que no existe → 404 { "error": "book not found" }
+### GET un id válido que no existe → 404 { "error": "book not found" }
 GET {{baseUrl}}/books/999
 
-### 4. Crear un libro válido → 201 + libro con id generado por el servidor
+### GET con id que no es un número → 400 { "error": "malformed id" } (nunca 500)
+GET {{baseUrl}}/books/abc
+
+### GET con id 0 → 400 { "error": "malformed id" } (los ids empiezan en 1)
+GET {{baseUrl}}/books/0
+
+### GET con id decimal → 400 { "error": "malformed id" }
+GET {{baseUrl}}/books/1.5
+
+### GET con id mayor que el máximo de un integer de Postgres → 400 { "error": "malformed id" }
+GET {{baseUrl}}/books/99999999999
+
+### ───────────── POST válidos ─────────────
+
+### POST válido → 201 + el libro creado con un id numérico generado por Postgres
 POST {{baseUrl}}/books
 Content-Type: application/json
 
 {
   "title": "Dune",
-  "author": "Frank Herbert"
+  "author": "Frank Herbert",
+  "year": 1965
 }
 
-### 5. Crear sin title → 400 { "error": "title or author missing" }
+### POST con "id" y "price" extra → 201; se ignoran (el id lo pone Postgres y price no aparece)
 POST {{baseUrl}}/books
 Content-Type: application/json
 
 {
-  "author": "Frank Herbert"
+  "id": 500,
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "year": 1999,
+  "price": 40
 }
 
-### 6. Crear sin author → 400 { "error": "title or author missing" }
+### ───────────── POST inválidos (400 { "error": "invalid book", "issues": [...] }) ─────────────
+
+### POST sin title → 400 invalid book
 POST {{baseUrl}}/books
 Content-Type: application/json
 
 {
-  "title": "Dune"
+  "author": "Frank Herbert",
+  "year": 1965
 }
 
-### 7. Crear con title solo de espacios → 400 { "error": "title or author missing" }
+### POST sin author → 400 invalid book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "year": 1965
+}
+
+### POST con title hecho solo de espacios → 400 invalid book (trim + min(1))
 POST {{baseUrl}}/books
 Content-Type: application/json
 
 {
   "title": "   ",
-  "author": "Frank Herbert"
+  "author": "Frank Herbert",
+  "year": 1965
 }
 
-### 8. Crear con un id y un campo extra → 201, se ignoran (solo id, title, author)
+### POST sin year → 400 invalid book
 POST {{baseUrl}}/books
 Content-Type: application/json
-
-{
-  "id": "999",
-  "title": "Neuromancer",
-  "author": "William Gibson",
-  "price": 12
-}
-
-### 9. Crear sin cabecera Content-Type → 400 (no 500): request.body llega undefined
-POST {{baseUrl}}/books
 
 {
   "title": "Dune",
   "author": "Frank Herbert"
 }
 
-### 10. Crear con JSON mal formado → 400 { "error": "malformed JSON" } (errorHandler, Persona B)
+### POST con year como string → 400 invalid book (el enunciado pide un entero)
 POST {{baseUrl}}/books
 Content-Type: application/json
 
-{ "title":
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": "1965"
+}
 
-### 11. Borrar un libro que existe → 204 sin cuerpo
+### POST con year decimal → 400 invalid book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 1965.5
+}
+
+### POST con year enorme → 400 invalid book (no cabría en un integer de Postgres)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 10000000000
+}
+
+### Comprobación: tras los POST inválidos, GET /books → 200 y solo hay 5 libros (3 del seed + 2 válidos)
+GET {{baseUrl}}/books
+
+### POST sin Content-Type → 400 invalid book (request.body es undefined, pero no da 500)
+POST {{baseUrl}}/books
+
+{"title": "Dune", "author": "Frank Herbert", "year": 1965}
+
+### POST con JSON mal formado → 400 { "error": "malformed JSON" }
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{"title": "Dune",
+
+### ───────────── DELETE ─────────────
+
+### DELETE un libro existente → 204 sin cuerpo
 DELETE {{baseUrl}}/books/2
 
-### 12. Borrar el mismo libro otra vez → 404 { "error": "book not found" }
+### DELETE el mismo libro otra vez → 404 { "error": "book not found" }
 DELETE {{baseUrl}}/books/2
 
-### 13. Página de bienvenida → 200 + HTML (express.static, Persona B)
+### DELETE con id que no es un número → 400 { "error": "malformed id" }
+DELETE {{baseUrl}}/books/abc
+
+### ───────────── SQL injection (CLAUDE.md, sección 9.3) ─────────────
+
+### Ataque 1: título con SQL → 201; el título se guarda LITERALMENTE gracias a $1 (no borra la tabla)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Robert'); DROP TABLE books; --",
+  "author": "Bobby Tables",
+  "year": 2007
+}
+
+### Comprobación: la tabla sigue existiendo → 200 y aparece el libro de Bobby Tables
+GET {{baseUrl}}/books
+
+### Ataque 2: GET /books/1 OR 1=1 → 400 { "error": "malformed id" } (no devuelve todos los libros)
+GET {{baseUrl}}/books/1%20OR%201=1
+
+### Ataque 3: DELETE /books/1;DROP TABLE books → 400 { "error": "malformed id" }
+DELETE {{baseUrl}}/books/1%3BDROP%20TABLE%20books
+
+### ───────────── Otras rutas ─────────────
+
+### GET / → 200 + página HTML (public/index.html)
 GET {{baseUrl}}/
 
-### 14. Ruta desconocida con GET → 404 { "error": "unknown endpoint" } (Persona B)
+### Ruta desconocida → 404 { "error": "unknown endpoint" }
 GET {{baseUrl}}/xyz
-
-### 15. Ruta desconocida con POST → 404 { "error": "unknown endpoint" } (Persona B)
-POST {{baseUrl}}/xyz
