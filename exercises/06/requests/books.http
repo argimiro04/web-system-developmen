@@ -1,0 +1,175 @@
+# Peticiones de prueba del ejercicio 06 (extensión REST Client de VS Code).
+# Antes de empezar: Postgres arrancado (docker start books-db), npm run seed y npm run dev.
+# Se supone que la tabla está recién sembrada: ids 1, 2 y 3. Ejecutarlas de arriba abajo.
+
+@baseUrl = http://localhost:3000
+
+### ───────────── GET ─────────────
+
+### GET todos los libros → 200 + array con los 3 libros del seed
+GET {{baseUrl}}/books
+
+### GET un libro existente → 200 + { id: 1, title: "Clean Code", ... }
+GET {{baseUrl}}/books/1
+
+### GET un id válido que no existe → 404 { "error": "book not found" }
+GET {{baseUrl}}/books/999
+
+### GET con id que no es un número → 400 { "error": "malformed id" } (nunca 500)
+GET {{baseUrl}}/books/abc
+
+### GET con id 0 → 400 { "error": "malformed id" } (los ids empiezan en 1)
+GET {{baseUrl}}/books/0
+
+### GET con id decimal → 400 { "error": "malformed id" }
+GET {{baseUrl}}/books/1.5
+
+### GET con id mayor que el máximo de un integer de Postgres → 400 { "error": "malformed id" }
+GET {{baseUrl}}/books/99999999999
+
+### ───────────── POST válidos ─────────────
+
+### POST válido → 201 + el libro creado con un id numérico generado por Postgres
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 1965
+}
+
+### POST con "id" y "price" extra → 201; se ignoran (el id lo pone Postgres y price no aparece)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "id": 500,
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "year": 1999,
+  "price": 40
+}
+
+### ───────────── POST inválidos (400 { "error": "invalid book", "issues": [...] }) ─────────────
+
+### POST sin title → 400 invalid book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "author": "Frank Herbert",
+  "year": 1965
+}
+
+### POST sin author → 400 invalid book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "year": 1965
+}
+
+### POST con title hecho solo de espacios → 400 invalid book (trim + min(1))
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "author": "Frank Herbert",
+  "year": 1965
+}
+
+### POST sin year → 400 invalid book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert"
+}
+
+### POST con year como string → 400 invalid book (el enunciado pide un entero)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": "1965"
+}
+
+### POST con year decimal → 400 invalid book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 1965.5
+}
+
+### POST con year enorme → 400 invalid book (no cabría en un integer de Postgres)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 10000000000
+}
+
+### Comprobación: tras los POST inválidos, GET /books → 200 y solo hay 5 libros (3 del seed + 2 válidos)
+GET {{baseUrl}}/books
+
+### POST sin Content-Type → 400 invalid book (request.body es undefined, pero no da 500)
+POST {{baseUrl}}/books
+
+{"title": "Dune", "author": "Frank Herbert", "year": 1965}
+
+### POST con JSON mal formado → 400 { "error": "malformed JSON" }
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{"title": "Dune",
+
+### ───────────── DELETE ─────────────
+
+### DELETE un libro existente → 204 sin cuerpo
+DELETE {{baseUrl}}/books/2
+
+### DELETE el mismo libro otra vez → 404 { "error": "book not found" }
+DELETE {{baseUrl}}/books/2
+
+### DELETE con id que no es un número → 400 { "error": "malformed id" }
+DELETE {{baseUrl}}/books/abc
+
+### ───────────── SQL injection (CLAUDE.md, sección 9.3) ─────────────
+
+### Ataque 1: título con SQL → 201; el título se guarda LITERALMENTE gracias a $1 (no borra la tabla)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Robert'); DROP TABLE books; --",
+  "author": "Bobby Tables",
+  "year": 2007
+}
+
+### Comprobación: la tabla sigue existiendo → 200 y aparece el libro de Bobby Tables
+GET {{baseUrl}}/books
+
+### Ataque 2: GET /books/1 OR 1=1 → 400 { "error": "malformed id" } (no devuelve todos los libros)
+GET {{baseUrl}}/books/1%20OR%201=1
+
+### Ataque 3: DELETE /books/1;DROP TABLE books → 400 { "error": "malformed id" }
+DELETE {{baseUrl}}/books/1%3BDROP%20TABLE%20books
+
+### ───────────── Otras rutas ─────────────
+
+### GET / → 200 + página HTML (public/index.html)
+GET {{baseUrl}}/
+
+### Ruta desconocida → 404 { "error": "unknown endpoint" }
+GET {{baseUrl}}/xyz
