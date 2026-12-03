@@ -11,16 +11,19 @@
     <main>
       <header>
         <h1>Books API</h1>
-        <p class="subtitle">Ejercicio 05 · Desarrollo de Sistemas Web</p>
+        <p class="subtitle">Ejercicio 06 · Desarrollo de Sistemas Web</p>
       </header>
 
       <section>
         <h2>¿Qué es?</h2>
         <p>
           Una API REST hecha con <strong>Express</strong> para gestionar una lista de libros.
-          Cada libro tiene la forma <code>{ id, title, author }</code> y el <code>id</code> lo
-          genera el servidor. Los datos se guardan en memoria: al reiniciar el servidor vuelven
-          los tres libros iniciales.
+          Cada libro tiene la forma <code>{ id, title, author, year }</code>: el <code>id</code> lo
+          genera la base de datos y <code>year</code> es un número entero.
+        </p>
+        <p>
+          Los libros se guardan en <strong>PostgreSQL</strong> (en Docker), así que sobreviven a
+          reiniciar el servidor. <code>npm run seed</code> crea la tabla y la llena con tres libros.
         </p>
       </section>
 
@@ -46,19 +49,19 @@
               <td><span class="method post">POST</span></td>
               <td><code>/books</code></td>
               <td><span class="code ok">201</span> el libro creado</td>
-              <td><span class="code err">400</span> si falta <code>title</code> o <code>author</code></td>
+              <td><span class="code err">400</span> si el body no es un libro válido</td>
             </tr>
             <tr>
               <td><span class="method get">GET</span></td>
               <td><code>/books/:id</code></td>
               <td><span class="code ok">200</span> el libro</td>
-              <td><span class="code err">404</span> si no existe</td>
+              <td><span class="code err">400</span> id no válido · <span class="code err">404</span> si no existe</td>
             </tr>
             <tr>
               <td><span class="method delete">DELETE</span></td>
               <td><code>/books/:id</code></td>
               <td><span class="code ok">204</span> sin cuerpo</td>
-              <td><span class="code err">404</span> si no existe</td>
+              <td><span class="code err">400</span> id no válido · <span class="code err">404</span> si no existe</td>
             </tr>
           </tbody>
         </table>
@@ -66,10 +69,25 @@
 
       <section>
         <h2>Errores</h2>
+        <p>Todos los errores se devuelven en JSON con la forma <code>{ "error": "..." }</code>:</p>
+        <ul>
+          <li><span class="code err">400</span> <code>invalid book</code>: el body no cumple el esquema (Zod). No se inserta nada.</li>
+          <li><span class="code err">400</span> <code>malformed id</code>: el id de la URL no es un entero positivo (por ejemplo, <code>/books/abc</code>).</li>
+          <li><span class="code err">404</span> <code>book not found</code> o <code>unknown endpoint</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Seguridad: SQL injection</h2>
         <p>
-          Todos los errores se devuelven en JSON con la forma <code>{ "error": "..." }</code>.
-          Una ruta que no existe responde <span class="code err">404</span> con
-          <code>{ "error": "unknown endpoint" }</code>.
+          Ningún dato de la petición se pega dentro del texto SQL. Todas las consultas usan
+          parámetros (<code>$1</code>, <code>$2</code>…) y los valores viajan aparte, así que
+          PostgreSQL los trata siempre como datos y nunca como código:
+        </p>
+        <pre><code>pool.query('SELECT id, title, author, year FROM books WHERE id = $1', [id]);</code></pre>
+        <p>
+          Un libro con el título <code>Robert'); DROP TABLE books; --</code> se guarda tal cual, como
+          texto, y la tabla sigue intacta.
         </p>
       </section>
 

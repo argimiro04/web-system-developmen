@@ -125,3 +125,36 @@ footer {
     overflow-x: auto;
   }
 }
+
+/* Ejercicio 06: bloque de código (ejemplo de consulta parametrizada) y lista de errores */
+pre {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto; /* en pantallas estrechas la línea larga hace scroll dentro del bloque */
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+pre code {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+/* En pantallas estrechas la tabla no cabe: hace scroll horizontal en vez de salirse de la tarjeta */
+@media (max-width: 600px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
