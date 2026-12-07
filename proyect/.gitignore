@@ -1,0 +1,13 @@
+# Secretos: nunca se suben
+.env
+.env.*
+!.env.example
+!.env.*.example
+SECRETOS-COMPANERO.md
+
+# Dependencias y builds
+node_modules/
+dist/
+
+# Logs
+*.log
