@@ -7,7 +7,7 @@ import { AuthProvider } from '../context/AuthContext.jsx'
 
 function LocationDisplay() {
   const location = useLocation()
-  return <output data-testid="location">{location.pathname}</output>
+  return <div data-testid="location">{location.pathname}</div>
 }
 
 /**
