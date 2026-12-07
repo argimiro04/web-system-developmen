@@ -11,7 +11,7 @@ Estas specs son la **fuente de verdad** (SDD): si el comportamiento cambia, prim
 | [01-auth.md](01-auth.md) | Autenticación JWT | Argimiro | Aprobada |
 | [02-backend.md](02-backend.md) | Servidor Express, middlewares, errores, CORS y validación | Argimiro | Aprobada |
 | [03-database.md](03-database.md) | PostgreSQL: esquema, migraciones y consultas | Argimiro | Aprobada |
-| [04-entidad.md](04-entidad.md) | CRUD de la entidad principal | Argimiro | **Pendiente: tienda de videojuegos, consolas y piezas de PC; se define tras la arquitectura** |
+| [04-entidad.md](04-entidad.md) | CRUD genérico (se sustituye por 04-catalogo y 06-pedidos) | Argimiro | Pendiente |
 | [05-frontend.md](05-frontend.md) | Requisitos del frontend (contrato para el compañero) | Compañero | Borrador |
 
 ## Convenciones

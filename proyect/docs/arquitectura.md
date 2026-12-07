@@ -1,6 +1,6 @@
 # Arquitectura general: tienda online de videojuegos, consolas y componentes de PC
 
-> Documento para el equipo. Estado: **borrador para aprobar**. Las specs de `proyect/specs/` son la fuente de verdad: si algo de aquí no coincide con una spec, manda la spec hasta que se apruebe el cambio (ver la sección 5.3).
+> Documento para el equipo. Estado: **aprobado**. Las specs de `proyect/specs/` son la fuente de verdad: si algo de aquí no coincide con una spec, manda la spec hasta que se apruebe el cambio (ver la sección 5.3).
 > Las partes que afectan a la seguridad están marcadas con **[SEGURIDAD]**.
 
 ![Arquitectura general](img/arquitectura.png)
@@ -160,9 +160,9 @@ erDiagram
 - Que el frontend oculte el panel a quien no es admin es solo comodidad: **quien protege los datos es el backend**.
 - Los pedidos siguen la regla de propiedad: la consulta lleva `WHERE id = $1 AND user_id = $2`, y si el pedido es de otro usuario, `404`.
 
-### 5.3 Cambios pendientes en las specs aprobadas
+### 5.3 Cambios aplicados a las specs
 
-Las specs 01, 02 y 03 ya están aprobadas. Estos cambios **hay que aprobarlos** antes de implementar:
+Estos cambios ya están aprobados y aplicados en las specs 01, 02, 03, 00 y 05:
 
 - **01-auth**: añadir `role` al `user` que devuelven el registro, el login y `/me`. `req.user` pasa a ser `{ id, role }`, cargado de la base de datos. Nuevo requisito **REQ-AUTH-09**, autorización por rol: `403`, el rol nunca lo manda el cliente y el admin solo se crea con el seed.
 - **03-database**:
@@ -294,16 +294,16 @@ sequenceDiagram
 
 ---
 
-## 10. Decisiones abiertas
+## 10. Decisiones tomadas
 
-1. ¿Los **pedidos** entran en el alcance obligatorio? (Recomendado: sí, pero después del CRUD de admin.)
-2. ¿Tabla `categories` (recomendado) o columna `category` con `CHECK`?
-3. Borrar un producto que ya tiene ventas: ¿responder `409` (recomendado) o borrado lógico (`is_active`)?
-4. ¿Moneda **EUR** y precios en **céntimos**?
-5. Imágenes: ¿`image_url` opcional (solo `https`) o una imagen fija por categoría en `frontend/public/`?
-6. Producción: ¿Express sirve `frontend/dist` desde el mismo origen, o frontend y API van por separado?
-7. Ruta del panel: ¿`/admin` (recomendado) o `/dashboard`?
-8. Token en `localStorage` (como dice REQ-FE-05) o en `sessionStorage`.
+1. Los **pedidos** entran en el alcance obligatorio, pero se implementan después del CRUD de admin.
+2. Tabla `categories` (no una columna con `CHECK`).
+3. Borrar un producto que ya tiene ventas responde `409` (sin borrado lógico).
+4. Moneda **EUR**, precios en **céntimos** enteros.
+5. Imágenes: `image_url` opcional, solo `https`; si falta, el frontend muestra una imagen por categoría.
+6. Frontend y API van por separado también en producción (CORS con `CORS_ORIGIN`).
+7. Ruta del panel: `/admin`.
+8. Token en `localStorage`.
 
 ---
 

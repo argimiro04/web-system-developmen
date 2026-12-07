@@ -7,7 +7,7 @@ Peso en la nota: backend (2 puntos).
 ### REQ-API-01 [O] Servidor Express y API REST
 - Express 5, módulos ES, arranque con `node --env-file=.env`.
 - Todas las rutas bajo `/api`. Recursos en plural y métodos HTTP correctos: `GET` leer, `POST` crear (`201`), `PUT` actualizar (`200`), `DELETE` borrar (`204`).
-- Mínimo 5 endpoints entre autenticación y CRUD (con 01-auth y 04-entidad salen 8).
+- Mínimo 5 endpoints entre autenticación y CRUD (el mapa de la arquitectura tiene 13).
 
 ### REQ-API-02 [O] Middleware de logging
 - Cada petición registra: método, ruta, código de estado y duración en ms.
@@ -16,6 +16,7 @@ Peso en la nota: backend (2 puntos).
 
 ### REQ-API-03 [O] CORS
 - Solo se permite el origen de `CORS_ORIGIN` (por ejemplo, `http://localhost:5173`). Nunca `*`.
+- Métodos permitidos: `GET`, `POST`, `PUT` y `DELETE`. Cabeceras permitidas: `Content-Type` y `Authorization`.
 - Dada una petición con otro `Origin`, entonces la respuesta no incluye `Access-Control-Allow-Origin` con ese origen.
 
 ### REQ-API-04 [O] Middleware de errores y formato común
@@ -24,6 +25,8 @@ Todas las respuestas de error usan:
 { "error": { "message": "texto legible", "details": [ { "field": "email", "message": "..." } ] } }
 ```
 (`details` solo en errores de validación).
+
+Códigos de error habituales: `400` validación · `401` sin token o token inválido · `403` sin permiso (rol) · `404` no existe o no es tuyo · `409` conflicto (email repetido, sin stock, producto con ventas) · `413` body demasiado grande · `500` error interno.
 - Dado un error no controlado, entonces `500` con `"Error interno del servidor"`; el detalle va al log del servidor, nunca a la respuesta.
 - Dada una ruta inexistente, entonces `404` con el formato común.
 - Dado un JSON mal formado en el body, entonces `400` (no `500`).

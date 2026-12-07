@@ -10,6 +10,7 @@ proyect/
 ├── frontend/    Vite + React
 ├── specs/       estas especificaciones
 ├── informes/    planes del arquitecto e informes de revisión y pentest
+├── docs/        arquitectura general y diagramas
 └── README.md    documentación de la entrega
 ```
 
@@ -24,7 +25,7 @@ El frontend nunca accede a la base de datos; todo pasa por la API.
 ### REQ-GEN-02 [O] Configuración por variables de entorno
 Toda la configuración (puerto, base de datos, secreto JWT, origen CORS, entorno) se lee de variables de entorno.
 - Dado el repositorio, cuando se busca un secreto o una cadena de conexión con contraseña, entonces no aparece en ningún archivo versionado.
-- Dado `backend/.env.example` y `frontend/.env.example`, entonces documentan todas las variables con valores falsos.
+- Dados `backend/.env.example`, `backend/.env.test.example` y `frontend/.env.example`, entonces documentan todas las variables con valores falsos (incluidas `ADMIN_EMAIL` y `ADMIN_PASSWORD`, que solo usa el seed).
 - Dada una variable obligatoria que falta, cuando arranca el backend, entonces termina con un mensaje claro que dice qué variable falta (sin mostrar valores).
 
 ### REQ-GEN-03 [O] Desarrollo y producción separados
@@ -32,7 +33,7 @@ Toda la configuración (puerto, base de datos, secreto JWT, origen CORS, entorno
 - Dado `NODE_ENV=test`, entonces el backend usa la base de datos de tests (`.env.test`), nunca la de desarrollo.
 
 ### REQ-GEN-04 [O] Git
-- `.gitignore` excluye `node_modules/`, `dist/`, `.env*` (salvo `.env.example`) y `SECRETOS-COMPANERO.md`.
+- `.gitignore` excluye `node_modules/`, `dist/`, `.env*` (salvo `.env.example` y `.env.*.example`) y `SECRETOS-COMPANERO.md`.
 - Commits pequeños con mensajes descriptivos; trabajo en ramas y PR contra `main`.
 
 ### REQ-GEN-05 [O] Organización y nombres

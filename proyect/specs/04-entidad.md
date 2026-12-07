@@ -1,8 +1,7 @@
 # 04 — Entidad principal (CRUD)
 
-> **Pendiente:** falta elegir el dominio de la app (el enunciado deja libertad: gestor de tareas, blog, tienda, red social...).
-> Cuando se elija, se sustituye `<items>` por el nombre real y se definen sus campos y reglas de validación.
-> Los requisitos de abajo valen para cualquier dominio.
+> **Se sustituye en el siguiente paso** por `04-catalogo.md` (productos, CRUD de admin) y `06-pedidos.md` (pedidos del cliente),
+> según [docs/arquitectura.md](../docs/arquitectura.md). Los requisitos genéricos de abajo (sobre todo REQ-ITEM-06, propiedad en el SQL) se trasladan a esas specs.
 
 ## Endpoints
 
