@@ -24,7 +24,7 @@ Todas las respuestas de error usan:
 ```json
 { "error": { "message": "texto legible", "details": [ { "field": "email", "message": "..." } ] } }
 ```
-(`details` solo en errores de validación).
+(`details` solo en errores de validación y en los errores de pedidos descritos en [docs/api.md](../docs/api.md)).
 
 Códigos de error habituales: `400` validación · `401` sin token o token inválido · `403` sin permiso (rol) · `404` no existe o no es tuyo · `409` conflicto (email repetido, sin stock, producto con ventas) · `413` body demasiado grande · `500` error interno.
 - Dado un error no controlado, entonces `500` con `"Error interno del servidor"`; el detalle va al log del servidor, nunca a la respuesta.
