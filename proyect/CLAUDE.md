@@ -47,7 +47,7 @@ Todo el trabajo del proyecto vive dentro de `proyect/`. No tocar `exercises/`.
 ## Flujo de agentes
 
 Agentes: `arquitecto`, `programador`, `revisor` y `documentador` (globales, en `~/.claude/agents/`) y
-`pentester` (de este proyecto, en `proyect/.claude/agents/`; para usarlo, abrir Claude Code desde `proyect/`).
+`pentester` (del repo, en `.claude/agents/pentester.md` de la raíz; se carga abriendo Claude Code desde la raíz del repo).
 
 1. **Spec**: el orquestador (Claude principal) redacta o actualiza la spec → **el usuario la aprueba**.
 2. **Plan**: `arquitecto` convierte la spec en un plan técnico en `informes/` (archivos, tablas, endpoints,
