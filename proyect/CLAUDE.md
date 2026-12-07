@@ -5,8 +5,11 @@ Todo el trabajo del proyecto vive dentro de `proyect/`. No tocar `exercises/`.
 
 ## Reparto
 
-- **Argimiro (este usuario):** arquitectura general, backend y base de datos.
-- **Compañero:** frontend (Vite + React). No implementar el frontend salvo que se pida.
+Somos dos. Antes de empezar una tarea, comprobar con quién se está trabajando (Argimiro o Alfredo) y ceñirse a su parte
+salvo que pida otra cosa.
+
+- **Argimiro:** arquitectura general, backend y base de datos.
+- **Alfredo:** frontend (Vite + React) y autenticación (spec 01).
 
 ## Reglas obligatorias (no olvidar nunca)
 
@@ -22,8 +25,8 @@ Todo el trabajo del proyecto vive dentro de `proyect/`. No tocar `exercises/`.
 2. **Ningún secreto en archivos versionados.** Contraseñas, claves JWT, cadenas de conexión, tokens:
    siempre en `.env` (ignorado por git). En el repo solo va `.env.example` con nombres de variables y
    valores de ejemplo falsos. Antes de cada commit, comprobar que no se cuela ningún secreto.
-3. **Secretos para el compañero.** Si el compañero necesita alguna clave, escribirla en
-   `proyect/SECRETOS-COMPANERO.md` (está en `.gitignore`). El usuario se la pasa por otro canal.
+3. **Secretos compartidos entre Argimiro y Alfredo.** Si uno necesita una clave del otro, escribirla en
+   `proyect/SECRETOS-COMPANERO.md` (está en `.gitignore`) y pasarla por otro canal.
    Nunca enlazar ese archivo desde el README ni copiar su contenido a otro sitio.
 
 ## Convenciones técnicas (heredadas de los ejercicios 05–06)

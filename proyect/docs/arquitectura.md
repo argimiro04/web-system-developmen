@@ -37,7 +37,7 @@ Tres capas, y cada una solo habla con la siguiente:
 
 ```
 proyect/
-├── backend/                     (Argimiro)
+├── backend/                     (Argimiro; la autenticación, Alfredo)
 │   ├── app.js                   crea la app Express (sin listen); la importan los tests
 │   ├── server.js                arranque: valida el entorno y hace app.listen
 │   ├── config/env.js            lee y valida las variables de entorno [SEGURIDAD]
@@ -57,7 +57,7 @@ proyect/
 │   ├── requests/*.http          peticiones de ejemplo (también sirven al frontend)
 │   ├── .env.example             (versionado, con valores falsos)
 │   └── .env.test.example        (versionado, con valores falsos)
-├── frontend/                    (compañero)
+├── frontend/                    (Alfredo)
 │   ├── src/
 │   │   ├── main.jsx, App.jsx    rutas de React Router
 │   │   ├── api/                 client.js (fetch + token + errores), auth.js,
@@ -244,7 +244,7 @@ sequenceDiagram
 
 ## 8. Reparto e integración entre frontend y backend
 
-**Reparto:** Argimiro se encarga de `backend/`, la base de datos, las specs 00 a 04 y 06, y el README. El compañero, de `frontend/` y de la spec 05. **La frontera entre los dos es solo la API HTTP.**
+**Reparto:** Argimiro se encarga de `backend/`, la base de datos, las specs 00, 02, 03, 04 y 06, y el README. Alfredo, de `frontend/`, de la autenticación y de las specs 01 y 05. **La frontera entre los dos es solo la API HTTP.**
 
 **Puntos de integración (el contrato):**
 
