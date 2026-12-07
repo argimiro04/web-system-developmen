@@ -8,11 +8,11 @@ Estas specs son la **fuente de verdad** (SDD): si el comportamiento cambia, prim
 | Archivo | Ámbito | Responsable | Estado |
 |---|---|---|---|
 | [00-general.md](00-general.md) | Arquitectura, configuración y buenas prácticas | Argimiro | Borrador |
-| [01-auth.md](01-auth.md) | Autenticación JWT | Argimiro | Aprobada |
+| [01-auth.md](01-auth.md) | Autenticación JWT | Alfredo | Aprobada |
 | [02-backend.md](02-backend.md) | Servidor Express, middlewares, errores, CORS y validación | Argimiro | Aprobada |
 | [03-database.md](03-database.md) | PostgreSQL: esquema, migraciones y consultas | Argimiro | Aprobada |
 | [04-entidad.md](04-entidad.md) | CRUD genérico (se sustituye por 04-catalogo y 06-pedidos) | Argimiro | Pendiente |
-| [05-frontend.md](05-frontend.md) | Requisitos del frontend (contrato para el compañero) | Compañero | Borrador |
+| [05-frontend.md](05-frontend.md) | Requisitos del frontend (contrato con el backend) | Alfredo | Aprobada |
 
 ## Convenciones
 
