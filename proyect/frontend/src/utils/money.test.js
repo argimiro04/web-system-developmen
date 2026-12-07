@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { eurosToCents, formatCents, formatDate } from './money.js'
 
-// Intl separa número y símbolo con un espacio duro (U+00A0); lo normalizamos para comparar.
-const plain = (text) => text.replace(/ /g, ' ')
+// Intl separa número y símbolo con un espacio duro (NBSP); \s lo incluye, así que lo normalizamos a espacio.
+const plain = (text) => text.replace(/\s/g, ' ')
 
 describe('REQ-FE-14: formatCents', () => {
   test('REQ-FE-14: 5999 céntimos se muestran como 59,99 €', () => {
