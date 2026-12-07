@@ -25,7 +25,7 @@ Con React Router: `/` (catálogo), `/catalogo/:categoria` (pestañas `videojuego
 - 🔒 Nunca se pinta con `dangerouslySetInnerHTML` contenido que venga del usuario (con `localStorage`, un XSS permitiría robar el token).
 
 ### REQ-FE-06 [O] Validación en el cliente
-- Mismas reglas que el backend (REQ-AUTH-02 para contraseñas y las de 04-entidad para el formulario CRUD), con mensajes por campo antes de enviar.
+- Mismas reglas que el backend (REQ-AUTH-02 para contraseñas y las de `POST /products` de [docs/api.md](../docs/api.md) para el formulario del panel de admin), con mensajes por campo antes de enviar.
 
 ### REQ-FE-07 [O] Panel de admin (CRUD)
 - En `/admin`, lista, crea, edita y borra productos contra la API (con confirmación antes de borrar).

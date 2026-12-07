@@ -171,13 +171,13 @@ Estos cambios ya están aprobados y aplicados en las specs 01, 02, 03, 00 y 05:
   - índices nuevos;
   - nuevo requisito **REQ-DB-08**: crear un pedido es atómico (una **transacción**).
 - **02-backend** (cambios menores): actualizar el número de endpoints, añadir `403` y `409` a los errores habituales y permitir la cabecera `Authorization` en CORS.
-- **04-entidad**: pasa a ser `04-catalogo.md` (productos), y se crea `06-pedidos.md`.
+- **04-entidad**: sustituida por `04-catalogo.md` (productos) y `06-pedidos.md`. Formatos exactos en [api.md](api.md).
 
 ---
 
 ## 6. Mapa de la API
 
-Todas las rutas van bajo `/api`, con cuerpo JSON y el formato de error de REQ-API-04. Las peticiones y respuestas en detalle se definirán en las specs 04 y 06.
+Todas las rutas van bajo `/api`, con cuerpo JSON y el formato de error de REQ-API-04. Las peticiones y respuestas en detalle están en [api.md](api.md).
 
 | Grupo | Endpoints | Quién puede usarlos |
 |---|---|---|
@@ -255,7 +255,7 @@ sequenceDiagram
 | Cabecera de autenticación | `Authorization: Bearer <token>` | `frontend/src/api/client.js` |
 | Formato de error | `{ "error": { "message", "details": [{ "field", "message" }] } }` | REQ-API-04. Se muestra `message` y, si hay `details`, el mensaje de cada campo junto a él |
 | Códigos que debe tratar el frontend | `400` (formulario), `401` (borrar el token e ir a `/login`), `403`, `404`, `409` (email repetido, sin stock o producto con ventas), `500` o sin conexión (mensaje genérico) | `client.js` |
-| Dinero | Céntimos enteros (`price_cents`) | Formato con `Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' })` |
+| Dinero | Céntimos enteros (`priceCents` en la API, `price_cents` en la BD) | Formato con `Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' })` |
 | Fechas | Texto en formato ISO 8601 | |
 
 **Cómo trabajar en paralelo:**

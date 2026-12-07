@@ -35,6 +35,12 @@ Todo el trabajo del proyecto vive dentro de `proyect/`. No tocar `exercises/`.
 - ESLint configurado. Commits pequeños y descriptivos; trabajar en rama y abrir PR, nunca push a `main`.
 - Separar configuración de desarrollo y producción (`NODE_ENV`).
 
+## Documentos clave
+
+- `specs/`: requisitos con criterios de aceptación (fuente de verdad del comportamiento).
+- `docs/api.md`: contrato exacto de la API con el frontend. Cambiarlo exige avisar al compañero.
+- `docs/arquitectura.md`: arquitectura general aprobada.
+
 ## Metodología: SDD + TDD
 
 - **SDD (Spec-Driven Development):** las specs de `specs/` son la fuente de verdad. Nada se implementa
