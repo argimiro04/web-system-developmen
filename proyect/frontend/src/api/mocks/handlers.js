@@ -5,7 +5,8 @@
 import { toDetails, validateRegister as validateRegisterFields } from '../../utils/validation.js'
 import { db } from './data.js'
 
-const DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 300
+/** Retardo simulado de red: 300 ms en desarrollo para ver los estados de carga, 0 en los tests. */
+export const mockSettings = { delayMs: import.meta.env.MODE === 'test' ? 0 : 300 }
 const TOKEN_PREFIX = 'mock-token-'
 
 // ---------- utilidades ----------
@@ -222,7 +223,8 @@ function route(method, path, body, headers) {
 }
 
 export async function mockFetch(method, path, body, headers) {
-  if (DELAY_MS) await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+  const { delayMs } = mockSettings
+  if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs))
   // Copia del body, como si hubiera viajado serializado por la red.
   const payload = body === undefined ? undefined : JSON.parse(JSON.stringify(body))
   return route(method, path, payload, headers)
