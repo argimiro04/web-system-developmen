@@ -11,9 +11,9 @@ Estas specs son la **fuente de verdad** (SDD): si el comportamiento cambia, prim
 | [01-auth.md](01-auth.md) | Autenticación JWT | Argimiro | Aprobada |
 | [02-backend.md](02-backend.md) | Servidor Express, middlewares, errores, CORS y validación | Argimiro | Aprobada |
 | [03-database.md](03-database.md) | PostgreSQL: esquema, migraciones y consultas | Argimiro | Aprobada |
-| [04-catalogo.md](04-catalogo.md) | Categorías y productos (CRUD de admin) | Argimiro | Borrador |
+| [04-catalogo.md](04-catalogo.md) | Categorías y productos (CRUD de admin) | Argimiro | Aprobada |
 | [05-frontend.md](05-frontend.md) | Requisitos del frontend | Compañero | Borrador |
-| [06-pedidos.md](06-pedidos.md) | Pedidos con pago simulado | Argimiro | Borrador |
+| [06-pedidos.md](06-pedidos.md) | Pedidos con pago simulado | Argimiro | Aprobada |
 
 Formatos exactos de peticiones y respuestas (contrato con el frontend): [docs/api.md](../docs/api.md).
 
