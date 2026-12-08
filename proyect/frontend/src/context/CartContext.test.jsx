@@ -67,6 +67,31 @@ describe('REQ-FE-12: carrito en el navegador', () => {
     expect(result.current.items).toEqual([{ productId: 8, quantity: 4 }])
   })
 
+  test('REQ-FE-12: dos añadidos seguidos (antes de volver a pintar) no superan el stock', () => {
+    const { result } = renderCart()
+    act(() => {
+      result.current.add(rtx, 3)
+      result.current.add(rtx, 3)
+    })
+    expect(result.current.items).toEqual([{ productId: 8, quantity: 4 }])
+  })
+
+  test('REQ-FE-12: dos añadidos seguidos no superan 10 unidades por línea', () => {
+    const { result } = renderCart()
+    act(() => {
+      result.current.add(zelda, 6)
+      result.current.add(zelda, 6)
+    })
+    expect(result.current.items).toEqual([{ productId: 1, quantity: 10 }])
+  })
+
+  test('REQ-FE-12: poner la cantidad a 0 quita la línea (como updateQuantity del módulo 04)', () => {
+    const { result } = renderCart()
+    act(() => result.current.add(zelda, 2))
+    act(() => result.current.setQuantity(1, 0))
+    expect(result.current.items).toEqual([])
+  })
+
   test('REQ-FE-12: un producto agotado no se añade', () => {
     const { result } = renderCart()
     let added
