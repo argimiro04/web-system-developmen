@@ -3,6 +3,7 @@ import { MemoryRouter, Routes, useLocation } from 'react-router-dom'
 import * as authApi from '../api/auth.js'
 import { tokenStorage } from '../api/client.js'
 import { MOCK_USERS } from '../api/mocks/data.js'
+import App from '../App.jsx'
 import { AuthProvider } from '../context/AuthContext.jsx'
 
 function LocationDisplay() {
@@ -20,6 +21,18 @@ export function renderWithProviders(routes, { route = '/' } = {}) {
       <AuthProvider>
         <LocationDisplay />
         <Routes>{routes}</Routes>
+      </AuthProvider>
+    </MemoryRouter>,
+  )
+}
+
+/** Pinta la app completa (navbar + rutas de App.jsx) en `route`. */
+export function renderApp({ route = '/' } = {}) {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <AuthProvider>
+        <LocationDisplay />
+        <App />
       </AuthProvider>
     </MemoryRouter>,
   )
