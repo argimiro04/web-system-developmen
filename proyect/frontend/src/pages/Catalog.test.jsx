@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Route } from 'react-router-dom'
 import { describe, expect, test } from 'vitest'
 import { db } from '../api/mocks/data.js'
@@ -66,5 +67,16 @@ describe('REQ-FE-10: catálogo por pestañas', () => {
     renderWithProviders(routes, { route: '/catalogo/xxx' })
     expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Volver al catálogo' })).toHaveAttribute('href', '/')
+  })
+})
+
+describe('REQ-FE-12: añadir al carrito desde el catálogo', () => {
+  test('REQ-FE-12: "Añadir al carrito" guarda el producto y repetirlo suma la cantidad', async () => {
+    renderWithProviders(routes, { route: '/catalogo/videojuegos' })
+    await screen.findByRole('heading', { name: 'Mario Kart 8 Deluxe' })
+    const add = within(card('Mario Kart 8 Deluxe')).getByRole('button', { name: 'Añadir al carrito' })
+    await userEvent.click(add)
+    await userEvent.click(add)
+    expect(JSON.parse(localStorage.getItem('cart'))).toEqual([{ productId: 2, quantity: 2 }])
   })
 })

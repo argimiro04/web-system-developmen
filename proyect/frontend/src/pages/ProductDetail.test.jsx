@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Route } from 'react-router-dom'
 import { describe, expect, test } from 'vitest'
 import { db } from '../api/mocks/data.js'
@@ -68,5 +69,27 @@ describe('REQ-FE-11: detalle de producto', () => {
     renderWithProviders(routes, { route: '/productos/1' })
     expect(await screen.findByText('<img src=x onerror="alert(1)"><b>negrita</b>')).toBeInTheDocument()
     expect(document.querySelector('b')).toBeNull()
+  })
+})
+
+describe('REQ-FE-12: añadir al carrito desde el detalle', () => {
+  test('REQ-FE-12: añade la cantidad elegida y lo confirma', async () => {
+    renderWithProviders(routes, { route: '/productos/1' })
+    await screen.findByRole('heading', { name: 'The Legend of Zelda: Tears of the Kingdom' })
+    await userEvent.selectOptions(screen.getByLabelText('Cantidad'), '3')
+    await userEvent.click(screen.getByRole('button', { name: 'Añadir al carrito' }))
+
+    expect(JSON.parse(localStorage.getItem('cart'))).toEqual([{ productId: 1, quantity: 3 }])
+    expect(screen.getByRole('status')).toHaveTextContent('Añadido al carrito')
+  })
+
+  test('REQ-FE-12: si ya está el máximo en el carrito, lo avisa y no suma', async () => {
+    localStorage.setItem('cart', JSON.stringify([{ productId: 8, quantity: 4 }]))
+    renderWithProviders(routes, { route: '/productos/8' })
+    await screen.findByRole('heading', { name: 'NVIDIA GeForce RTX 4070 SUPER' })
+    await userEvent.click(screen.getByRole('button', { name: 'Añadir al carrito' }))
+
+    expect(JSON.parse(localStorage.getItem('cart'))).toEqual([{ productId: 8, quantity: 4 }])
+    expect(screen.getByRole('status')).toHaveTextContent('Ya tienes en el carrito el máximo disponible')
   })
 })
