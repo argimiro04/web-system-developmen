@@ -15,8 +15,13 @@ import Register from './pages/Register.jsx'
 export default function App() {
   return (
     <>
+      {/* REQ-FE-16: con el teclado, el primer Tab permite saltarse la navegación e ir al contenido. */}
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main className="page">
+      {/* tabIndex -1: el enlace de salto puede mover el foco aquí, sin añadir main al orden del Tab. */}
+      <main id="contenido" className="page" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Catalog />} />
           <Route path="/catalogo/:categoria" element={<Catalog />} />

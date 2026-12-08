@@ -36,7 +36,7 @@ export default function Login() {
   }
 
   return (
-    <main className="auth-page">
+    <section className="auth-page">
       <h1>Iniciar sesión</h1>
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <FormField
@@ -68,6 +68,6 @@ export default function Login() {
           Regístrate
         </Link>
       </p>
-    </main>
+    </section>
   )
 }

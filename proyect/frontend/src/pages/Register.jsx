@@ -38,7 +38,7 @@ export default function Register() {
   }
 
   return (
-    <main className="auth-page">
+    <section className="auth-page">
       <h1>Crear cuenta</h1>
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <FormField
@@ -80,6 +80,6 @@ export default function Register() {
           Inicia sesión
         </Link>
       </p>
-    </main>
+    </section>
   )
 }
