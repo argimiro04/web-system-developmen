@@ -5,6 +5,7 @@ import { tokenStorage } from '../api/client.js'
 import { MOCK_USERS } from '../api/mocks/data.js'
 import App from '../App.jsx'
 import { AuthProvider } from '../context/AuthContext.jsx'
+import { CartProvider } from '../context/CartContext.jsx'
 
 function LocationDisplay() {
   const location = useLocation()
@@ -12,15 +13,17 @@ function LocationDisplay() {
 }
 
 /**
- * Pinta `routes` (elementos <Route>) dentro de MemoryRouter + AuthProvider.
+ * Pinta `routes` (elementos <Route>) dentro de MemoryRouter + AuthProvider + CartProvider.
  * `route` puede ser una ruta o { pathname, state } para simular el state de React Router.
  */
 export function renderWithProviders(routes, { route = '/' } = {}) {
   return render(
     <MemoryRouter initialEntries={[route]}>
       <AuthProvider>
-        <LocationDisplay />
-        <Routes>{routes}</Routes>
+        <CartProvider>
+          <LocationDisplay />
+          <Routes>{routes}</Routes>
+        </CartProvider>
       </AuthProvider>
     </MemoryRouter>,
   )
@@ -31,8 +34,10 @@ export function renderApp({ route = '/' } = {}) {
   return render(
     <MemoryRouter initialEntries={[route]}>
       <AuthProvider>
-        <LocationDisplay />
-        <App />
+        <CartProvider>
+          <LocationDisplay />
+          <App />
+        </CartProvider>
       </AuthProvider>
     </MemoryRouter>,
   )

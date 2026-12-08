@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ErrorMessage.jsx'
 import Loading from '../components/Loading.jsx'
 import ProductImage from '../components/ProductImage.jsx'
 import QuantitySelect from '../components/QuantitySelect.jsx'
+import { useCart } from '../context/CartContext.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { findCategory } from '../utils/categories.js'
 import { formatCents } from '../utils/money.js'
@@ -30,8 +31,15 @@ export default function ProductDetail() {
 
 function ProductView({ product }) {
   const [quantity, setQuantity] = useState(1)
+  const [message, setMessage] = useState('')
+  const { add } = useCart()
   const category = findCategory(product.category)
   const soldOut = product.stock === 0
+
+  function handleAdd() {
+    const added = add(product, quantity)
+    setMessage(added > 0 ? 'Añadido al carrito' : 'Ya tienes en el carrito el máximo disponible de este producto')
+  }
 
   return (
     <article className="product-detail">
@@ -54,9 +62,14 @@ function ProductView({ product }) {
             <QuantitySelect id="quantity" value={quantity} stock={product.stock} onChange={setQuantity} />
           </>
         )}
-        <button type="button" disabled={soldOut}>
+        <button type="button" disabled={soldOut} onClick={handleAdd}>
           Añadir al carrito
         </button>
+        {message && (
+          <p className="product-detail__added" role="status">
+            {message}
+          </p>
+        )}
       </div>
     </article>
   )

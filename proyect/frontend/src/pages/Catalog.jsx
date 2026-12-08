@@ -4,6 +4,7 @@ import * as productsApi from '../api/products.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Loading from '../components/Loading.jsx'
 import ProductCard from '../components/ProductCard.jsx'
+import { useCart } from '../context/CartContext.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { DEFAULT_CATEGORY, findCategory } from '../utils/categories.js'
 import NotFound from './NotFound.jsx'
@@ -29,13 +30,14 @@ export default function Catalog() {
 }
 
 function CatalogBody({ products, error, loading }) {
+  const { add } = useCart()
   if (error) return <ErrorMessage error={error} />
   if (loading || !products) return <Loading />
   if (products.length === 0) return <p>No hay productos en esta sección</p>
   return (
     <div className="product-grid">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard key={product.id} product={product} onAdd={(p) => add(p)} />
       ))}
     </div>
   )
