@@ -32,17 +32,17 @@ export default function ProductDetail() {
 function ProductView({ product }) {
   const [quantity, setQuantity] = useState(1)
   const [message, setMessage] = useState('')
-  const { items, add } = useCart()
+  const { cartItems, addToCart } = useCart()
   const category = findCategory(product.category)
   const soldOut = product.stock === 0
 
   function handleAdd() {
-    const inCart = items.find((i) => i.productId === product.id)?.quantity ?? 0
+    const inCart = cartItems.find((i) => i.productId === product.id)?.quantity ?? 0
     if (inCart >= Math.min(MAX_PER_LINE, product.stock)) {
       setMessage('Ya tienes en el carrito el máximo disponible de este producto')
       return
     }
-    add(product, quantity)
+    addToCart(product, quantity)
     setMessage('Añadido al carrito')
   }
 

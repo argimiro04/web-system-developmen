@@ -13,7 +13,7 @@ import { formatCents } from '../utils/money.js'
 // REQ-FE-12: el carrito. 🔒 Precio, nombre y stock se piden a la API (nunca se usa nada guardado).
 // REQ-FE-13: pago simulado. 🔒 No hay ningún campo de datos de pago y solo se envían ids y cantidades.
 export default function Cart() {
-  const { items, setQuantity, remove, clear } = useCart()
+  const { cartItems, updateQuantity, removeFromCart, clearCart } = useCart()
   const { user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const [notice, setNotice] = useState('')
@@ -31,9 +31,9 @@ export default function Cart() {
         if (result.status === 'fulfilled') {
           const product = result.value
           byId.set(product.id, product)
-          if (product.stock > 0 && line.quantity > product.stock) setQuantity(line.productId, product.stock)
+          if (product.stock > 0 && line.quantity > product.stock) updateQuantity(line.productId, product.stock)
         } else if (result.reason?.status === 404) {
-          remove(line.productId)
+          removeFromCart(line.productId)
           removed += 1
         } else {
           throw result.reason
@@ -42,17 +42,17 @@ export default function Cart() {
       if (removed) setNotice('Algunos productos ya no están disponibles y se han quitado del carrito.')
       return byId
     },
-    [remove, setQuantity],
+    [removeFromCart, updateQuantity],
   )
 
   const { data: products, error, run } = useRequest(fetchProducts)
   // Los productos se piden al entrar; en esta página el carrito solo puede cambiar de cantidad o perder líneas.
-  const [initialLines] = useState(items)
+  const [initialLines] = useState(cartItems)
   useEffect(() => {
     if (initialLines.length) run(initialLines)
   }, [initialLines, run])
 
-  if (items.length === 0) {
+  if (cartItems.length === 0) {
     return (
       <section className="cart">
         <h1>Carrito</h1>
@@ -81,7 +81,7 @@ export default function Cart() {
     )
   }
 
-  const lines = items
+  const lines = cartItems
     .filter((item) => products.has(item.productId))
     .map((item) => ({ ...item, product: products.get(item.productId) }))
   const total = lines.reduce((sum, line) => sum + line.product.price_cents * line.quantity, 0)
@@ -96,14 +96,14 @@ export default function Cart() {
     setPaying(true)
     setPayError(null)
     try {
-      const order = await ordersApi.create(items)
-      clear()
+      const order = await ordersApi.create(cartItems)
+      clearCart()
       navigate('/pedidos', { state: { orderId: order.id } })
     } catch (err) {
       setPayError(err)
       setPaying(false)
       // 409: el stock ha cambiado; se vuelve a pedir para mostrar las cantidades disponibles.
-      if (err?.status === 409) run(items)
+      if (err?.status === 409) run(cartItems)
     }
   }
 
@@ -126,11 +126,11 @@ export default function Cart() {
                 label={`Cantidad de ${product.name}`}
                 value={quantity}
                 stock={product.stock}
-                onChange={(value) => setQuantity(productId, value)}
+                onChange={(value) => updateQuantity(productId, value)}
               />
             )}
             <p className="cart-line__subtotal">Subtotal: {formatCents(product.price_cents * quantity)}</p>
-            <button type="button" className="button" onClick={() => remove(productId)}>
+            <button type="button" className="button" onClick={() => removeFromCart(productId)}>
               Quitar <span className="visually-hidden">{product.name}</span>
             </button>
           </li>

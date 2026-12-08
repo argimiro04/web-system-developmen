@@ -30,14 +30,14 @@ export default function Catalog() {
 }
 
 function CatalogBody({ products, error, loading }) {
-  const { add } = useCart()
+  const { addToCart } = useCart()
   if (error) return <ErrorMessage error={error} />
   if (loading || !products) return <Loading />
   if (products.length === 0) return <p>No hay productos en esta sección</p>
   return (
     <div className="product-grid">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} onAdd={(p) => add(p)} />
+        <ProductCard key={product.id} product={product} onAdd={(p) => addToCart(p)} />
       ))}
     </div>
   )

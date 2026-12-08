@@ -6,7 +6,7 @@ import { CATEGORIES, DEFAULT_CATEGORY } from '../utils/categories.js'
 // REQ-FE-02: pestañas del catálogo, carrito y enlaces según la sesión y el rol.
 export default function Navbar() {
   const { user, isAdmin, logout } = useAuth()
-  const { count } = useCart()
+  const { cartCount } = useCart()
   const { pathname } = useLocation()
   const tabMatch = useMatch('/catalogo/:categoria')
   // En `/` se ve la pestaña por defecto, así que también se marca como activa.
@@ -31,7 +31,7 @@ export default function Navbar() {
 
         <ul className="navbar__account">
           <li>
-            <Link to="/carrito">{count > 0 ? `Carrito (${count})` : 'Carrito'}</Link>
+            <Link to="/carrito">{cartCount > 0 ? `Carrito (${cartCount})` : 'Carrito'}</Link>
           </li>
           {user ? (
             <>
