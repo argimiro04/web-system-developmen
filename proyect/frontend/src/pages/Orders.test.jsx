@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, test } from 'vitest'
+import { mockSettings } from '../api/mocks/handlers.js'
 import * as ordersApi from '../api/orders.js'
 import { loginAs, renderApp } from '../test/helpers.jsx'
 import { formatDate } from '../utils/money.js'
@@ -13,10 +14,16 @@ function orderCard(id) {
 describe('REQ-FE-13: Mis pedidos', () => {
   test('REQ-FE-13: muestra el estado de carga mientras llegan los pedidos', async () => {
     await loginAs('customer')
-    renderApp({ route: '/pedidos' })
-    await screen.findByRole('heading', { level: 1, name: 'Mis pedidos' })
-    expect(screen.getByRole('status')).toHaveTextContent('Cargando')
-    await screen.findByRole('heading', { name: 'Pedido #1' })
+    // Con retardo 0 los pedidos llegarían antes de poder ver el estado de carga.
+    mockSettings.delayMs = 30
+    try {
+      renderApp({ route: '/pedidos' })
+      await screen.findByRole('heading', { level: 1, name: 'Mis pedidos' })
+      expect(screen.getByRole('status')).toHaveTextContent('Cargando')
+      await screen.findByRole('heading', { name: 'Pedido #1' })
+    } finally {
+      mockSettings.delayMs = 0
+    }
   })
 
   test('REQ-FE-13: lista los pedidos con fecha, estado, líneas y total', async () => {

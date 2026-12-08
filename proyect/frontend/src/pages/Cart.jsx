@@ -1,17 +1,24 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import * as ordersApi from '../api/orders.js'
 import * as productsApi from '../api/products.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Loading from '../components/Loading.jsx'
 import QuantitySelect from '../components/QuantitySelect.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { formatCents } from '../utils/money.js'
 
 // REQ-FE-12: el carrito. 🔒 Precio, nombre y stock se piden a la API (nunca se usa nada guardado).
+// REQ-FE-13: pago simulado. 🔒 No hay ningún campo de datos de pago y solo se envían ids y cantidades.
 export default function Cart() {
-  const { items, setQuantity, remove } = useCart()
+  const { items, setQuantity, remove, clear } = useCart()
+  const { user, loading: authLoading } = useAuth()
+  const navigate = useNavigate()
   const [notice, setNotice] = useState('')
+  const [paying, setPaying] = useState(false)
+  const [payError, setPayError] = useState(null)
 
   // Pide cada producto; los que ya no existen (404) se quitan y los que tienen menos stock se ajustan.
   const fetchProducts = useCallback(
@@ -78,6 +85,27 @@ export default function Cart() {
     .filter((item) => products.has(item.productId))
     .map((item) => ({ ...item, product: products.get(item.productId) }))
   const total = lines.reduce((sum, line) => sum + line.product.price_cents * line.quantity, 0)
+  const hasSoldOut = lines.some((line) => line.product.stock === 0)
+
+  async function handlePay() {
+    // Sin sesión se va al login, que después devuelve aquí con el carrito intacto.
+    if (!user) {
+      navigate('/login', { state: { from: '/carrito' } })
+      return
+    }
+    setPaying(true)
+    setPayError(null)
+    try {
+      const order = await ordersApi.create(items)
+      clear()
+      navigate('/pedidos', { state: { orderId: order.id } })
+    } catch (err) {
+      setPayError(err)
+      setPaying(false)
+      // 409: el stock ha cambiado; se vuelve a pedir para mostrar las cantidades disponibles.
+      if (err?.status === 409) run(items)
+    }
+  }
 
   return (
     <section className="cart">
@@ -111,6 +139,17 @@ export default function Cart() {
       <p className="cart__total">
         Total: <strong data-testid="cart-total">{formatCents(total)}</strong>
       </p>
+      {hasSoldOut && <p className="cart__warning">Quita los productos agotados para poder pagar</p>}
+      <ErrorMessage error={payError} />
+      <button
+        type="button"
+        className="button button--primary"
+        onClick={handlePay}
+        disabled={paying || authLoading || hasSoldOut}
+      >
+        {paying ? 'Pagando…' : 'Pagar (simulado)'}
+      </button>
+      <p className="cart__note">Es una tienda de prueba: no se cobra nada ni se piden datos de pago.</p>
     </section>
   )
 }
