@@ -1,8 +1,9 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, test } from 'vitest'
-import { db } from '../api/mocks/data.js'
-import { renderApp } from '../test/helpers.jsx'
+import { MOCK_USERS, db } from '../api/mocks/data.js'
+import { mockSettings } from '../api/mocks/handlers.js'
+import { loginAs, renderApp } from '../test/helpers.jsx'
 
 const ZELDA = 'The Legend of Zelda: Tears of the Kingdom'
 const PS5 = 'PlayStation 5 Digital Edition'
@@ -114,5 +115,89 @@ describe('REQ-FE-12: página del carrito', () => {
     ])
     const nav = within(screen.getByRole('navigation', { name: 'Principal' }))
     expect(nav.getByRole('link', { name: 'Carrito (3)' })).toHaveAttribute('href', '/carrito')
+  })
+})
+
+describe('REQ-FE-13: pago simulado', () => {
+  const payButton = () => screen.getByRole('button', { name: 'Pagar (simulado)' })
+
+  test('REQ-FE-13: 🔒 hay un botón "Pagar (simulado)" y ningún campo de tarjeta, IBAN u otro dato de pago', async () => {
+    await openCart([{ productId: 1, quantity: 1 }])
+    expect(payButton()).toBeEnabled()
+    expect(screen.queryAllByRole('textbox')).toHaveLength(0)
+    expect(screen.queryAllByRole('spinbutton')).toHaveLength(0)
+    expect(document.querySelectorAll('input')).toHaveLength(0)
+    expect(screen.queryByText(/tarjeta|IBAN|CVV|caducidad/i)).not.toBeInTheDocument()
+  })
+
+  test('REQ-FE-13: sin sesión, pagar lleva a /login y al volver sigue en /carrito con su carrito', async () => {
+    await openCart([{ productId: 1, quantity: 2 }])
+    await userEvent.click(payButton())
+    expect(await screen.findByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeInTheDocument()
+
+    await userEvent.type(screen.getByLabelText('Email'), MOCK_USERS.customer.email)
+    await userEvent.type(screen.getByLabelText('Contraseña'), MOCK_USERS.customer.password)
+    await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
+
+    expect(await screen.findByRole('link', { name: ZELDA })).toBeInTheDocument()
+    expect(screen.getByTestId('location')).toHaveTextContent('/carrito')
+    expect(stored()).toEqual([{ productId: 1, quantity: 2 }])
+    expect(db.orders).toHaveLength(1)
+  })
+
+  test('REQ-FE-13: con sesión, pagar crea el pedido, vacía el carrito y va a /pedidos con confirmación', async () => {
+    await loginAs('customer')
+    await openCart([
+      { productId: 1, quantity: 2 },
+      { productId: 5, quantity: 1 },
+    ])
+    await userEvent.click(payButton())
+
+    expect(await screen.findByText(/Tu pedido #100 se ha realizado correctamente/)).toBeInTheDocument()
+    expect(screen.getByTestId('location')).toHaveTextContent('/pedidos')
+    expect(stored()).toEqual([])
+    const order = db.orders.find((o) => o.id === 100)
+    expect(order.items).toEqual([
+      { product_id: 1, name: ZELDA, quantity: 2, unit_price_cents: 5999 },
+      { product_id: 5, name: PS5, quantity: 1, unit_price_cents: 49999 },
+    ])
+    const nav = within(screen.getByRole('navigation', { name: 'Principal' }))
+    expect(nav.getByRole('link', { name: 'Carrito' })).toBeInTheDocument()
+  })
+
+  test('REQ-FE-13: un 409 (sin stock) muestra el mensaje y no vacía el carrito', async () => {
+    await loginAs('customer')
+    await openCart([{ productId: 1, quantity: 2 }])
+    db.products.find((p) => p.id === 1).stock = 1
+    await userEvent.click(payButton())
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(`No hay stock suficiente de "${ZELDA}"`)
+    expect(screen.getByTestId('location')).toHaveTextContent('/carrito')
+    expect(stored()).toHaveLength(1)
+    expect(db.orders).toHaveLength(1)
+  })
+
+  test('REQ-FE-08: el botón de pagar se desactiva mientras se envía (evita pedidos duplicados)', async () => {
+    await loginAs('customer')
+    await openCart([{ productId: 1, quantity: 1 }])
+    mockSettings.delayMs = 30
+    try {
+      await userEvent.click(payButton())
+      expect(screen.getByRole('button', { name: 'Pagando…' })).toBeDisabled()
+      await screen.findByText(/Tu pedido #100/)
+    } finally {
+      mockSettings.delayMs = 0
+    }
+    expect(db.orders).toHaveLength(2)
+  })
+
+  test('REQ-FE-13: con un producto agotado en el carrito no se puede pagar', async () => {
+    await openCart([
+      { productId: 1, quantity: 1 },
+      { productId: 3, quantity: 1 },
+    ])
+    expect(lineOf('God of War Ragnarök').getByText('Agotado')).toBeInTheDocument()
+    expect(payButton()).toBeDisabled()
+    expect(screen.getByText('Quita los productos agotados para poder pagar')).toBeInTheDocument()
   })
 })
