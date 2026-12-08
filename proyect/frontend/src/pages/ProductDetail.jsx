@@ -10,6 +10,7 @@ import { useRequest } from '../hooks/useRequest.js'
 import { findCategory } from '../utils/categories.js'
 import { formatCents } from '../utils/money.js'
 import NotFound from './NotFound.jsx'
+import './ProductDetail.css'
 
 // REQ-FE-11: detalle de un producto.
 export default function ProductDetail() {
@@ -60,14 +61,14 @@ function ProductView({ product }) {
         <p className="product-detail__description">{product.description}</p>
         <p className="product-detail__price">{formatCents(product.price_cents)}</p>
         {soldOut ? (
-          <p className="product-detail__sold-out">Agotado</p>
+          <p className="sold-out">Agotado</p>
         ) : (
           <>
             <p className="product-detail__stock">{product.stock} disponibles</p>
             <QuantitySelect id="quantity" value={quantity} stock={product.stock} onChange={setQuantity} />
           </>
         )}
-        <button type="button" disabled={soldOut} onClick={handleAdd}>
+        <button type="button" className="button button--primary" disabled={soldOut} onClick={handleAdd}>
           Añadir al carrito
         </button>
         {message && (

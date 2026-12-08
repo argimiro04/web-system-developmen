@@ -1,0 +1,64 @@
+/* Detalle de producto (REQ-FE-11): imagen y datos uno debajo del otro en móvil,
+   en dos columnas a partir de 720 px. */
+
+.product-detail {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.product-detail__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.product-detail__info h1 {
+  margin: 0;
+}
+
+.product-detail__category,
+.product-detail__description,
+.product-detail__stock {
+  margin: 0;
+}
+
+.product-detail__category a {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.product-detail__description {
+  color: var(--muted);
+}
+
+.product-detail__price {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.product-detail__added {
+  margin: 0;
+  color: var(--success);
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .product-detail {
+    grid-template-columns: 1fr 1fr;
+    padding: 1.5rem;
+  }
+}

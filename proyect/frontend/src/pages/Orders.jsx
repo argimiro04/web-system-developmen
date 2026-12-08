@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ErrorMessage.jsx'
 import Loading from '../components/Loading.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { formatCents, formatDate } from '../utils/money.js'
+import './Orders.css'
 
 const STATUS_LABELS = { paid: 'Pagado' }
 

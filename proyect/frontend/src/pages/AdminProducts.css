@@ -1,0 +1,75 @@
+/* Panel de admin (REQ-FE-07) y formulario de producto (REQ-FE-06).
+   En móvil la tabla se desplaza en horizontal dentro de su caja en vez de romper la página. */
+
+.admin__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.admin__toolbar label {
+  font-weight: 600;
+}
+
+.admin__toolbar select {
+  width: auto;
+}
+
+.admin__toolbar .button--primary {
+  margin-left: auto;
+}
+
+.admin__table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.admin__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.admin__table th,
+.admin__table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin__table th {
+  background: var(--bg);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.admin__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin__actions {
+  display: flex;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.product-form {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.product-form h2 {
+  margin-top: 0;
+}

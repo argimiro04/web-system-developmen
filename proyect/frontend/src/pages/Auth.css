@@ -1,0 +1,20 @@
+/* Login y registro (REQ-FE-04): formulario centrado y estrecho. */
+
+.auth-page {
+  max-width: 26rem;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.auth-form .button {
+  width: 100%;
+}
+
+.auth-switch {
+  margin-bottom: 0;
+  text-align: center;
+}

@@ -9,6 +9,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { formatCents } from '../utils/money.js'
+import './Cart.css'
 
 // REQ-FE-12: el carrito. 🔒 Precio, nombre y stock se piden a la API (nunca se usa nada guardado).
 // REQ-FE-13: pago simulado. 🔒 No hay ningún campo de datos de pago y solo se envían ids y cantidades.
@@ -119,7 +120,7 @@ export default function Cart() {
             </h2>
             <p className="cart-line__price">Precio: {formatCents(product.price_cents)}</p>
             {product.stock === 0 ? (
-              <p className="cart-line__sold-out">Agotado</p>
+              <p className="sold-out">Agotado</p>
             ) : (
               <QuantitySelect
                 id={`quantity-${productId}`}

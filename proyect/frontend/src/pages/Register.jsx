@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useForm } from '../hooks/useForm.js'
 import { safeRedirect } from '../utils/redirect.js'
 import { fromDetails, validateRegister } from '../utils/validation.js'
+import './Auth.css'
 
 const PASSWORD_HINT = 'Mínimo 8 caracteres (máximo 72), con al menos una mayúscula, una minúscula y un número.'
 

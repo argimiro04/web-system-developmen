@@ -6,6 +6,7 @@ import ProductForm from '../components/ProductForm.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { CATEGORIES, findCategory } from '../utils/categories.js'
 import { formatCents } from '../utils/money.js'
+import './AdminProducts.css'
 
 const NEW = 'new'
 
@@ -109,40 +110,50 @@ export default function AdminProducts() {
 
 function ProductTable({ products, onEdit, onDelete }) {
   if (products.length === 0) return <p>No hay productos en esta sección</p>
+  // La caja admin__table-wrap permite desplazar la tabla en horizontal en pantallas estrechas.
   return (
-    <table className="admin__table">
-      <thead>
-        <tr>
-          <th scope="col">Nombre</th>
-          <th scope="col">Categoría</th>
-          <th scope="col">Precio</th>
-          <th scope="col">Stock</th>
-          <th scope="col">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        {products.map((product) => (
-          <tr key={product.id}>
-            <td>{product.name}</td>
-            <td>{findCategory(product.category)?.name ?? product.category}</td>
-            <td>{formatCents(product.price_cents)}</td>
-            <td>{product.stock}</td>
-            <td>
-              <button type="button" className="button" aria-label={`Editar ${product.name}`} onClick={() => onEdit(product)}>
-                Editar
-              </button>{' '}
-              <button
-                type="button"
-                className="button button--danger"
-                aria-label={`Borrar ${product.name}`}
-                onClick={() => onDelete(product)}
-              >
-                Borrar
-              </button>
-            </td>
+    <div className="admin__table-wrap">
+      <table className="admin__table">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Acciones</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {products.map((product) => (
+            <tr key={product.id}>
+              <td>{product.name}</td>
+              <td>{findCategory(product.category)?.name ?? product.category}</td>
+              <td>{formatCents(product.price_cents)}</td>
+              <td>{product.stock}</td>
+              <td>
+                <div className="admin__actions">
+                  <button
+                    type="button"
+                    className="button"
+                    aria-label={`Editar ${product.name}`}
+                    onClick={() => onEdit(product)}
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    className="button button--danger"
+                    aria-label={`Borrar ${product.name}`}
+                    onClick={() => onDelete(product)}
+                  >
+                    Borrar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }

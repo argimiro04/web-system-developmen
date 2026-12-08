@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useForm } from '../hooks/useForm.js'
 import { safeRedirect } from '../utils/redirect.js'
 import { fromDetails, validateLogin } from '../utils/validation.js'
+import './Auth.css'
 
 // REQ-FE-04: login. Tras entrar se vuelve a la página que se pedía (REQ-FE-03).
 export default function Login() {

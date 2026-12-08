@@ -1,0 +1,91 @@
+/* Barra de navegación (REQ-FE-02). En móvil: marca y cuenta arriba, pestañas debajo con
+   desplazamiento horizontal. A partir de 860 px todo cabe en una sola fila. */
+
+.site-header {
+  position: sticky; /* se queda arriba al hacer scroll */
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'brand account'
+    'tabs tabs';
+  align-items: center;
+  gap: 0.5rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+}
+
+.navbar ul {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__brand {
+  grid-area: brand;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navbar__tabs {
+  grid-area: tabs;
+  overflow-x: auto; /* en pantallas estrechas las pestañas se desplazan en vez de romper la fila */
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+
+.navbar__account {
+  grid-area: account;
+  justify-self: end;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.navbar a,
+.navbar__logout {
+  display: inline-block;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navbar__tabs a:hover,
+.navbar__account a:hover,
+.navbar__logout:hover {
+  background: var(--accent-soft);
+}
+
+/* Pestaña activa: además del color, se subraya (no depender solo del color, REQ-FE-16). */
+.navbar__tabs a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  text-decoration-thickness: 2px;
+}
+
+.navbar__logout {
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+}
+
+@media (min-width: 860px) {
+  .navbar {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand tabs account';
+  }
+}

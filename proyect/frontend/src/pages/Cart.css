@@ -1,0 +1,59 @@
+/* Carrito (REQ-FE-12) y pago simulado (REQ-FE-13).
+   Cada línea es una tarjeta: en móvil los datos van apilados; a partir de 720 px en una fila. */
+
+.cart__lines {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-line {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.cart-line__name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.cart-line__price,
+.cart-line__subtotal {
+  margin: 0;
+}
+
+.cart-line__subtotal {
+  font-weight: 700;
+}
+
+.cart-line .button {
+  justify-self: start;
+}
+
+.cart__total {
+  font-size: 1.3rem;
+  margin: 0 0 1rem;
+}
+
+.cart__warning {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.cart__note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .cart-line {
+    grid-template-columns: 2fr 1fr auto 1fr auto;
+    align-items: center;
+  }
+}

@@ -2,6 +2,7 @@ import { Link, useLocation, useMatch } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { CATEGORIES, DEFAULT_CATEGORY } from '../utils/categories.js'
+import './Navbar.css'
 
 // REQ-FE-02: pestañas del catálogo, carrito y enlaces según la sesión y el rol.
 export default function Navbar() {
@@ -44,7 +45,7 @@ export default function Navbar() {
                 <Link to="/pedidos">Mis pedidos</Link>
               </li>
               <li>
-                <button type="button" onClick={logout}>
+                <button type="button" className="navbar__logout" onClick={logout}>
                   Salir
                 </button>
               </li>

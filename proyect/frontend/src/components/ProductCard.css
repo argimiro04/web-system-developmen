@@ -1,0 +1,52 @@
+/* Tarjetas del catálogo (REQ-FE-10) y la rejilla que las contiene.
+   auto-fill + minmax: caben tantas columnas como permita el ancho (1 en móvil, 3-4 en escritorio). */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.product-card__name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.product-card__name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.product-card__name a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.product-card__price {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* El botón queda siempre abajo aunque los nombres ocupen distinto número de líneas. */
+.product-card .button {
+  margin-top: auto;
+}
