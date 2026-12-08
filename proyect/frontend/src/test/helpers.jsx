@@ -1,0 +1,33 @@
+import { render } from '@testing-library/react'
+import { MemoryRouter, Routes, useLocation } from 'react-router-dom'
+import * as authApi from '../api/auth.js'
+import { tokenStorage } from '../api/client.js'
+import { MOCK_USERS } from '../api/mocks/data.js'
+import { AuthProvider } from '../context/AuthContext.jsx'
+
+function LocationDisplay() {
+  const location = useLocation()
+  return <div data-testid="location">{location.pathname}</div>
+}
+
+/**
+ * Pinta `routes` (elementos <Route>) dentro de MemoryRouter + AuthProvider.
+ * `route` puede ser una ruta o { pathname, state } para simular el state de React Router.
+ */
+export function renderWithProviders(routes, { route = '/' } = {}) {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <AuthProvider>
+        <LocationDisplay />
+        <Routes>{routes}</Routes>
+      </AuthProvider>
+    </MemoryRouter>,
+  )
+}
+
+/** Inicia sesión contra los mocks y guarda el token, como si el usuario ya hubiera entrado. */
+export async function loginAs(who) {
+  const { token, user } = await authApi.login(MOCK_USERS[who])
+  tokenStorage.set(token)
+  return user
+}

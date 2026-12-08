@@ -2,12 +2,12 @@
 // incluidos los errores con el formato común { error: { message, details? } } (REQ-API-04).
 // client.js la usa en lugar de fetch y recibe un Response normal.
 
+import { toDetails, validateRegister as validateRegisterFields } from '../../utils/validation.js'
 import { db } from './data.js'
 
-const DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 300
+/** Retardo simulado de red: 300 ms en desarrollo para ver los estados de carga, 0 en los tests. */
+export const mockSettings = { delayMs: import.meta.env.MODE === 'test' ? 0 : 300 }
 const TOKEN_PREFIX = 'mock-token-'
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // ---------- utilidades ----------
 
@@ -39,29 +39,9 @@ function currentUser(headers) {
 
 const isInt = (value) => Number.isInteger(value)
 
-// ---------- validación (mismas reglas que el backend) ----------
+// ---------- validación (mismas reglas que el backend, compartidas con los formularios) ----------
 
-function passwordProblem(password) {
-  if (typeof password !== 'string' || password.length < 8) return 'La contraseña debe tener al menos 8 caracteres'
-  if (password.length > 72) return 'La contraseña no puede tener más de 72 caracteres'
-  if (!/[A-Z]/.test(password)) return 'La contraseña debe incluir una mayúscula'
-  if (!/[a-z]/.test(password)) return 'La contraseña debe incluir una minúscula'
-  if (!/\d/.test(password)) return 'La contraseña debe incluir un número'
-  return null
-}
-
-function validateRegister(body) {
-  const details = []
-  if (typeof body?.name !== 'string' || !body.name.trim() || body.name.trim().length > 100) {
-    details.push({ field: 'name', message: 'El nombre es obligatorio (máximo 100 caracteres)' })
-  }
-  if (typeof body?.email !== 'string' || !EMAIL_PATTERN.test(body.email.trim())) {
-    details.push({ field: 'email', message: 'El email no es válido' })
-  }
-  const problem = passwordProblem(body?.password)
-  if (problem) details.push({ field: 'password', message: problem })
-  return details
-}
+const validateRegister = (body) => toDetails(validateRegisterFields(body ?? {}))
 
 function validateProduct(body) {
   const details = []
@@ -243,7 +223,8 @@ function route(method, path, body, headers) {
 }
 
 export async function mockFetch(method, path, body, headers) {
-  if (DELAY_MS) await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+  const { delayMs } = mockSettings
+  if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs))
   // Copia del body, como si hubiera viajado serializado por la red.
   const payload = body === undefined ? undefined : JSON.parse(JSON.stringify(body))
   return route(method, path, payload, headers)
