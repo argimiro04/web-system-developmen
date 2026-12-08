@@ -75,7 +75,7 @@ describe('REQ-FE-12: carrito en el navegador', () => {
     expect(result.current.cartItems).toEqual([{ productId: 1, quantity: 10 }])
   })
 
-  test('REQ-FE-12: poner la cantidad a 0 quita la línea (como updateQuantity del módulo 04)', () => {
+  test('REQ-FE-12: poner la cantidad a 0 quita la línea', () => {
     const { result } = renderCart()
     act(() => result.current.addToCart(zelda, 2))
     act(() => result.current.updateQuantity(1, 0))

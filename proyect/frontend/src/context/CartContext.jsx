@@ -1,11 +1,11 @@
-// REQ-FE-12: estado global del carrito con la Context API (módulo 04, "Managing State With The Context API").
+// REQ-FE-12: estado global del carrito con la Context API.
 //
-// Mismo patrón que el ejercicio 04: createContext + un Provider que guarda el estado con useState
-// + useContext en los componentes. Así Navbar, Catalog, ProductDetail y Cart leen el carrito
-// sin pasarlo por props (sin prop drilling). Los nombres también son los del módulo 04:
-// cartItems, addToCart, removeFromCart, updateQuantity y clearCart.
+// Patrón: createContext + un Provider que guarda el estado con useState + useContext en los
+// componentes. Así Navbar, Catalog, ProductDetail y Cart leen el carrito sin pasarlo por props
+// (sin prop drilling). El Provider expone cartItems, cartCount, addToCart, removeFromCart,
+// updateQuantity y clearCart.
 //
-// Diferencias con el ejercicio 04 (las pide la spec 05 del proyecto):
+// Reglas que pide la spec 05:
 //   1. El carrito se guarda en localStorage (clave `cart`) para que sobreviva a recargar la página.
 //      Como no depende de la sesión, también sobrevive a cerrar sesión.
 //   2. 🔒 Cada línea guarda SOLO { productId, quantity }, no el nombre ni el precio. Lo guardado en
@@ -60,13 +60,14 @@ export function CartProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems))
   }, [cartItems])
 
-  // Todas las funciones siguen la regla del módulo 04 "Never Mutate State Directly":
+  // Todas las funciones siguen la regla de no mutar nunca el estado directamente:
   // nada de push, splice ni item.quantity++; siempre un array nuevo (map, filter, spread).
+  // Si se mutara el array, React no detectaría el cambio y no volvería a pintar.
   //
   // Además usan la forma "funcional" de setState: setCartItems((list) => ...).
   // React le pasa a esa función la lista MÁS RECIENTE. Si en vez de eso usáramos la variable
-  // cartItems directamente (como en el ejercicio 04), dos llamadas seguidas antes de volver a
-  // pintar verían la misma lista antigua y la segunda podría saltarse los límites de stock o de 10.
+  // cartItems directamente, dos llamadas seguidas antes de volver a pintar verían la misma
+  // lista antigua y la segunda podría saltarse los límites de stock o de 10.
   //
   // useCallback hace que cada función sea siempre la misma entre renders. No es imprescindible
   // en una app de este tamaño, pero evita que Cart.jsx vuelva a pedir los productos sin motivo,
@@ -87,7 +88,7 @@ export function CartProvider({ children }) {
     })
   }, [])
 
-  /** Cambia la cantidad de una línea. Con 0 o menos la línea desaparece (como en el módulo 04). */
+  /** Cambia la cantidad de una línea. Con 0 o menos la línea desaparece. */
   const updateQuantity = useCallback((productId, quantity) => {
     setCartItems((list) =>
       quantity <= 0
@@ -124,7 +125,7 @@ export function CartProvider({ children }) {
 
 /**
  * Hook para usar el carrito: `const { cartItems, addToCart } = useCart()`.
- * Por dentro es el useContext(CartContext) del módulo 04, con una comprobación añadida.
+ * Por dentro es un useContext(CartContext), con una comprobación añadida.
  */
 // eslint-disable-next-line react-refresh/only-export-components -- el hook va junto a su contexto
 export function useCart() {
