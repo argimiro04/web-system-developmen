@@ -6,7 +6,7 @@ import ProductForm from './ProductForm.jsx'
 
 async function fillValid() {
   await userEvent.selectOptions(screen.getByLabelText('Categoría'), 'consolas')
-  await userEvent.type(screen.getByLabelText('Nombre'), 'Nébula Z')
+  await userEvent.type(screen.getByLabelText('Nombre'), 'Xbox Series S 512 GB')
   await userEvent.type(screen.getByLabelText('Descripción'), 'Consola de prueba.')
   await userEvent.type(screen.getByLabelText('Precio (€)'), '199,90')
   await userEvent.type(screen.getByLabelText('Stock'), '7')
@@ -46,7 +46,7 @@ describe('REQ-FE-06: formulario de producto', () => {
 
     expect(onSubmit).toHaveBeenCalledWith({
       category: 'consolas',
-      name: 'Nébula Z',
+      name: 'Xbox Series S 512 GB',
       description: 'Consola de prueba.',
       price_cents: 19990,
       stock: 7,
@@ -58,16 +58,16 @@ describe('REQ-FE-06: formulario de producto', () => {
     const product = {
       id: 5,
       category: 'consolas',
-      name: 'Nébula X',
-      description: 'Consola 4K.',
+      name: 'PlayStation 5 Digital Edition',
+      description: 'Consola PS5 sin lector de discos.',
       price_cents: 49999,
       stock: 5,
       image_url: 'https://cdn.example.com/nebula.png',
     }
     render(<ProductForm title="Editar producto" product={product} onSubmit={vi.fn()} onCancel={vi.fn()} />)
     expect(screen.getByLabelText('Categoría')).toHaveValue('consolas')
-    expect(screen.getByLabelText('Nombre')).toHaveValue('Nébula X')
-    expect(screen.getByLabelText('Descripción')).toHaveValue('Consola 4K.')
+    expect(screen.getByLabelText('Nombre')).toHaveValue('PlayStation 5 Digital Edition')
+    expect(screen.getByLabelText('Descripción')).toHaveValue('Consola PS5 sin lector de discos.')
     expect(screen.getByLabelText('Precio (€)')).toHaveValue('499,99')
     expect(screen.getByLabelText('Stock')).toHaveValue('5')
     expect(screen.getByLabelText('URL de la imagen')).toHaveValue('https://cdn.example.com/nebula.png')

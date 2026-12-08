@@ -31,7 +31,7 @@ describe('REQ-FE-07: panel de admin (CRUD)', () => {
   test('REQ-FE-07: lista todos los productos con categoría, precio y stock', async () => {
     await openAdmin()
     expect(productRows()).toHaveLength(db.products.length)
-    const nebula = within(rowOf('Nébula X'))
+    const nebula = within(rowOf('PlayStation 5 Digital Edition'))
     expect(nebula.getByText('Consolas')).toBeInTheDocument()
     expect(nebula.getByText(/499,99\s€/)).toBeInTheDocument()
     expect(nebula.getByText('5')).toBeInTheDocument()
@@ -41,9 +41,9 @@ describe('REQ-FE-07: panel de admin (CRUD)', () => {
     await openAdmin()
     await userEvent.selectOptions(screen.getByLabelText('Filtrar por categoría'), 'consolas')
 
-    expect(await screen.findByRole('cell', { name: 'RetroBox Mini' })).toBeInTheDocument()
+    expect(await screen.findByRole('cell', { name: 'Nintendo Switch 2' })).toBeInTheDocument()
     expect(productRows()).toHaveLength(3)
-    expect(screen.queryByRole('cell', { name: 'Leyendas del Abismo' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('cell', { name: 'The Legend of Zelda: Tears of the Kingdom' })).not.toBeInTheDocument()
   })
 
   test('REQ-FE-07: crear un producto lo añade a la lista sin recargar y envía el precio en céntimos', async () => {
@@ -78,7 +78,7 @@ describe('REQ-FE-07: panel de admin (CRUD)', () => {
 
   test('REQ-FE-07: editar un producto (incluido el stock) actualiza la fila', async () => {
     await openAdmin()
-    await userEvent.click(within(rowOf('Nébula X')).getByRole('button', { name: 'Editar Nébula X' }))
+    await userEvent.click(within(rowOf('PlayStation 5 Digital Edition')).getByRole('button', { name: 'Editar PlayStation 5 Digital Edition' }))
 
     const stock = screen.getByLabelText('Stock')
     await userEvent.clear(stock)
@@ -86,37 +86,37 @@ describe('REQ-FE-07: panel de admin (CRUD)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
 
     expect(await screen.findByText('Producto actualizado')).toBeInTheDocument()
-    expect(within(rowOf('Nébula X')).getByText('9')).toBeInTheDocument()
-    expect(db.products.find((p) => p.name === 'Nébula X').stock).toBe(9)
+    expect(within(rowOf('PlayStation 5 Digital Edition')).getByText('9')).toBeInTheDocument()
+    expect(db.products.find((p) => p.name === 'PlayStation 5 Digital Edition').stock).toBe(9)
   })
 
   test('REQ-FE-07: "Cancelar" cierra el formulario sin guardar', async () => {
     await openAdmin()
-    await userEvent.click(within(rowOf('Nébula X')).getByRole('button', { name: 'Editar Nébula X' }))
+    await userEvent.click(within(rowOf('PlayStation 5 Digital Edition')).getByRole('button', { name: 'Editar PlayStation 5 Digital Edition' }))
     await userEvent.clear(screen.getByLabelText('Nombre'))
     await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
 
     expect(screen.queryByLabelText('Nombre')).not.toBeInTheDocument()
-    expect(rowOf('Nébula X')).toBeInTheDocument()
+    expect(rowOf('PlayStation 5 Digital Edition')).toBeInTheDocument()
   })
 
   test('REQ-FE-07: borrar pide confirmación y quita el producto de la lista', async () => {
     await openAdmin()
-    await userEvent.click(screen.getByRole('button', { name: 'Borrar Turbo Karts Arena' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Borrar Mario Kart 8 Deluxe' }))
 
-    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('Turbo Karts Arena'))
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('Mario Kart 8 Deluxe'))
     expect(await screen.findByText('Producto borrado')).toBeInTheDocument()
-    expect(screen.queryByRole('cell', { name: 'Turbo Karts Arena' })).not.toBeInTheDocument()
-    expect(db.products.some((p) => p.name === 'Turbo Karts Arena')).toBe(false)
+    expect(screen.queryByRole('cell', { name: 'Mario Kart 8 Deluxe' })).not.toBeInTheDocument()
+    expect(db.products.some((p) => p.name === 'Mario Kart 8 Deluxe')).toBe(false)
   })
 
   test('REQ-FE-07: si se cancela la confirmación, no se borra', async () => {
     window.confirm.mockReturnValue(false)
     await openAdmin()
-    await userEvent.click(screen.getByRole('button', { name: 'Borrar Turbo Karts Arena' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Borrar Mario Kart 8 Deluxe' }))
 
-    expect(rowOf('Turbo Karts Arena')).toBeInTheDocument()
-    expect(db.products.some((p) => p.name === 'Turbo Karts Arena')).toBe(true)
+    expect(rowOf('Mario Kart 8 Deluxe')).toBeInTheDocument()
+    expect(db.products.some((p) => p.name === 'Mario Kart 8 Deluxe')).toBe(true)
   })
 
   test('REQ-FE-07: un 409 (producto con ventas) muestra el mensaje y el producto sigue en la lista', async () => {

@@ -60,7 +60,7 @@ describe('REQ-FE-06: validación del login', () => {
 
 const validProduct = {
   category: 'consolas',
-  name: 'Nébula Z',
+  name: 'Xbox Series S 512 GB',
   description: 'Consola de prueba.',
   price: '199,90',
   stock: '7',
@@ -122,9 +122,9 @@ describe('REQ-FE-06: validación del producto (admin)', () => {
 
 describe('REQ-FE-07: conversión entre el formulario y la API', () => {
   test('REQ-FE-07: el precio en euros se envía en céntimos y el stock como entero', () => {
-    expect(toProductPayload({ ...validProduct, name: '  Nébula Z  ', image_url: '  ' })).toEqual({
+    expect(toProductPayload({ ...validProduct, name: '  Xbox Series S 512 GB  ', image_url: '  ' })).toEqual({
       category: 'consolas',
-      name: 'Nébula Z',
+      name: 'Xbox Series S 512 GB',
       description: 'Consola de prueba.',
       price_cents: 19990,
       stock: 7,
@@ -136,7 +136,7 @@ describe('REQ-FE-07: conversión entre el formulario y la API', () => {
     const product = {
       id: 5,
       category: 'consolas',
-      name: 'Nébula X',
+      name: 'PlayStation 5 Digital Edition',
       description: 'Consola.',
       price_cents: 49905,
       stock: 5,
@@ -144,7 +144,7 @@ describe('REQ-FE-07: conversión entre el formulario y la API', () => {
     }
     expect(productToForm(product)).toEqual({
       category: 'consolas',
-      name: 'Nébula X',
+      name: 'PlayStation 5 Digital Edition',
       description: 'Consola.',
       price: '499,05',
       stock: '5',

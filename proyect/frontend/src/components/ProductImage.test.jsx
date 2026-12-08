@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, test } from 'vitest'
 import ProductImage from './ProductImage.jsx'
 
-const base = { name: 'Nébula X', category: 'consolas' }
+const base = { name: 'PlayStation 5 Digital Edition', category: 'consolas' }
 
 function src() {
-  return screen.getByRole('img', { name: 'Nébula X' }).getAttribute('src')
+  return screen.getByRole('img', { name: 'PlayStation 5 Digital Edition' }).getAttribute('src')
 }
 
 describe('REQ-FE-05: imágenes de producto solo por https', () => {
@@ -27,6 +27,6 @@ describe('REQ-FE-05: imágenes de producto solo por https', () => {
 
   test('REQ-FE-16: la imagen tiene como alt el nombre del producto', () => {
     render(<ProductImage product={{ ...base, image_url: null }} />)
-    expect(screen.getByAltText('Nébula X')).toBeInTheDocument()
+    expect(screen.getByAltText('PlayStation 5 Digital Edition')).toBeInTheDocument()
   })
 })

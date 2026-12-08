@@ -18,42 +18,42 @@ describe('REQ-FE-10: catálogo por pestañas', () => {
   test('REQ-FE-10: muestra el estado de carga mientras llegan los productos', async () => {
     renderWithProviders(routes, { route: '/catalogo/consolas' })
     expect(screen.getByRole('status')).toHaveTextContent('Cargando')
-    await screen.findByRole('heading', { name: 'Nébula X' })
+    await screen.findByRole('heading', { name: 'PlayStation 5 Digital Edition' })
   })
 
   test('REQ-FE-10: pide los productos de la pestaña de la URL', async () => {
     renderWithProviders(routes, { route: '/catalogo/consolas' })
-    expect(await screen.findByRole('heading', { name: 'Nébula X' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'PlayStation 5 Digital Edition' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Consolas' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Leyendas del Abismo' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'The Legend of Zelda: Tears of the Kingdom' })).not.toBeInTheDocument()
   })
 
   test('REQ-FE-10: en / se muestra la pestaña de videojuegos', async () => {
     renderWithProviders(routes, { route: '/' })
-    expect(await screen.findByRole('heading', { name: 'Leyendas del Abismo' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'The Legend of Zelda: Tears of the Kingdom' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Videojuegos' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Nébula X' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'PlayStation 5 Digital Edition' })).not.toBeInTheDocument()
   })
 
   test('REQ-FE-10: cada tarjeta tiene imagen, nombre, precio, enlace al detalle y botón de añadir', async () => {
     renderWithProviders(routes, { route: '/catalogo/videojuegos' })
-    await screen.findByRole('heading', { name: 'Leyendas del Abismo' })
-    const leyendas = within(card('Leyendas del Abismo'))
+    await screen.findByRole('heading', { name: 'The Legend of Zelda: Tears of the Kingdom' })
+    const zelda = within(card('The Legend of Zelda: Tears of the Kingdom'))
 
-    expect(leyendas.getByRole('img', { name: 'Leyendas del Abismo' })).toBeInTheDocument()
-    expect(leyendas.getByText(/59,99\s€/)).toBeInTheDocument()
-    expect(leyendas.getByRole('link', { name: 'Leyendas del Abismo' })).toHaveAttribute('href', '/productos/1')
-    expect(leyendas.getByRole('button', { name: 'Añadir al carrito' })).toBeEnabled()
+    expect(zelda.getByRole('img', { name: 'The Legend of Zelda: Tears of the Kingdom' })).toBeInTheDocument()
+    expect(zelda.getByText(/59,99\s€/)).toBeInTheDocument()
+    expect(zelda.getByRole('link', { name: 'The Legend of Zelda: Tears of the Kingdom' })).toHaveAttribute('href', '/productos/1')
+    expect(zelda.getByRole('button', { name: 'Añadir al carrito' })).toBeEnabled()
   })
 
   test('REQ-FE-10: un producto con stock 0 muestra "Agotado" y el botón está desactivado', async () => {
     renderWithProviders(routes, { route: '/catalogo/videojuegos' })
-    await screen.findByRole('heading', { name: 'Crónicas de Hierro' })
-    const agotado = within(card('Crónicas de Hierro'))
+    await screen.findByRole('heading', { name: 'God of War Ragnarök' })
+    const agotado = within(card('God of War Ragnarök'))
 
     expect(agotado.getByText('Agotado')).toBeInTheDocument()
     expect(agotado.getByRole('button', { name: 'Añadir al carrito' })).toBeDisabled()
-    expect(within(card('Turbo Karts Arena')).queryByText('Agotado')).not.toBeInTheDocument()
+    expect(within(card('Mario Kart 8 Deluxe')).queryByText('Agotado')).not.toBeInTheDocument()
   })
 
   test('REQ-FE-10: una sección sin productos muestra "No hay productos en esta sección"', async () => {

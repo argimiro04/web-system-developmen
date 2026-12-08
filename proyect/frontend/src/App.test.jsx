@@ -13,7 +13,7 @@ describe('REQ-FE-02: rutas de la app', () => {
     ['/', 'Videojuegos'],
     ['/catalogo/consolas', 'Consolas'],
     ['/catalogo/componentes-pc', 'Componentes de PC'],
-    ['/productos/5', 'Nébula X'],
+    ['/productos/5', 'PlayStation 5 Digital Edition'],
     ['/carrito', 'Carrito'],
     ['/login', 'Iniciar sesión'],
     ['/register', 'Crear cuenta'],

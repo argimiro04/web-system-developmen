@@ -22,18 +22,20 @@ function product(id, category, name, description, price_cents, stock) {
   return { id, category, name, description, price_cents, stock, image_url: null, created_at: T0, updated_at: T0 }
 }
 
+// Productos reales con precios orientativos en euros (no son ofertas ni precios oficiales).
+// Sin image_url: se usa la imagen por defecto de cada categoría (REQ-FE-05).
 const PRODUCTS = [
-  product(1, 'videojuegos', 'Leyendas del Abismo', 'Aventura de acción en un mundo abierto submarino.', 5999, 25),
-  product(2, 'videojuegos', 'Turbo Karts Arena', 'Carreras arcade para hasta 4 jugadores en local.', 3999, 40),
-  product(3, 'videojuegos', 'Crónicas de Hierro', 'Estrategia por turnos con campaña de 40 horas.', 4499, 0),
-  product(4, 'videojuegos', 'Pixel Farm Story', 'Simulador de granja relajante con estilo pixel art.', 1999, 60),
-  product(5, 'consolas', 'Nébula X', 'Consola de sobremesa 4K con 1 TB de almacenamiento.', 49999, 5),
-  product(6, 'consolas', 'Nébula X Portátil', 'Versión portátil con pantalla OLED de 7 pulgadas.', 32999, 8),
-  product(7, 'consolas', 'RetroBox Mini', 'Consola retro con 50 juegos clásicos preinstalados.', 7999, 0),
-  product(8, 'componentes-pc', 'Gráfica Vórtice 4070', 'Tarjeta gráfica de 12 GB GDDR6X para jugar en 1440p.', 62999, 4),
-  product(9, 'componentes-pc', 'Procesador Kron 7 8700', 'CPU de 8 núcleos y 16 hilos, hasta 5,2 GHz.', 31999, 10),
-  product(10, 'componentes-pc', 'Memoria Rayo DDR5 32 GB', 'Kit 2x16 GB a 6000 MHz.', 10999, 15),
-  product(11, 'componentes-pc', 'SSD Cometa 2 TB NVMe', 'Lecturas de hasta 7000 MB/s.', 13999, 12),
+  product(1, 'videojuegos', 'The Legend of Zelda: Tears of the Kingdom', 'Aventura de mundo abierto por los cielos y las profundidades de Hyrule. Para Nintendo Switch.', 5999, 25),
+  product(2, 'videojuegos', 'Mario Kart 8 Deluxe', 'Carreras con los personajes de Nintendo, 48 circuitos y hasta 4 jugadores en local. Para Nintendo Switch.', 4999, 40),
+  product(3, 'videojuegos', 'God of War Ragnarök', 'Kratos y Atreus viajan por los nueve reinos de la mitología nórdica. Para PlayStation 5.', 6999, 0),
+  product(4, 'videojuegos', 'Forza Horizon 5', 'Conducción en mundo abierto por los paisajes de México. Para Xbox Series X|S.', 3999, 60),
+  product(5, 'consolas', 'PlayStation 5 Digital Edition', 'Consola PlayStation 5 sin lector de discos, con SSD de 1 TB y mando DualSense.', 49999, 5),
+  product(6, 'consolas', 'Xbox Series X 1 TB', 'Consola Xbox con 4K a 120 FPS, lector de discos Blu-ray 4K y SSD de 1 TB.', 59999, 8),
+  product(7, 'consolas', 'Nintendo Switch 2', 'Consola híbrida de Nintendo con pantalla de 7,9 pulgadas, para jugar en el televisor o en portátil.', 46999, 0),
+  product(8, 'componentes-pc', 'NVIDIA GeForce RTX 4070 SUPER', 'Tarjeta gráfica con 12 GB GDDR6X, DLSS 3 y trazado de rayos para jugar en 1440p.', 62999, 4),
+  product(9, 'componentes-pc', 'AMD Ryzen 7 7800X3D', 'Procesador de 8 núcleos y 16 hilos con 3D V-Cache, socket AM5.', 39999, 10),
+  product(10, 'componentes-pc', 'Corsair Vengeance DDR5 32 GB', 'Kit de memoria 2x16 GB DDR5 a 6000 MHz.', 10999, 15),
+  product(11, 'componentes-pc', 'Samsung 990 PRO 2 TB', 'SSD NVMe PCIe 4.0 con lecturas de hasta 7450 MB/s.', 17999, 12),
 ]
 
 const USERS = [
@@ -47,7 +49,7 @@ const ORDERS = [
     user_id: 2,
     status: 'paid',
     created_at: '2026-11-15T18:30:00.000Z',
-    items: [{ product_id: 1, name: 'Leyendas del Abismo', quantity: 1, unit_price_cents: 5999 }],
+    items: [{ product_id: 1, name: 'The Legend of Zelda: Tears of the Kingdom', quantity: 1, unit_price_cents: 5999 }],
   },
 ]
 
