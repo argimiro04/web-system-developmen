@@ -44,26 +44,16 @@ describe('REQ-FE-12: carrito en el navegador', () => {
 
   test('REQ-FE-12: la cantidad por línea no pasa de 10', () => {
     const { result } = renderCart()
-    let added
-    act(() => {
-      added = result.current.add(zelda, 8)
-    })
-    expect(added).toBe(8)
-    act(() => {
-      added = result.current.add(zelda, 5)
-    })
-    expect(added).toBe(2)
+    act(() => result.current.add(zelda, 8))
+    expect(result.current.items).toEqual([{ productId: 1, quantity: 8 }])
+    act(() => result.current.add(zelda, 5))
     expect(result.current.items).toEqual([{ productId: 1, quantity: 10 }])
   })
 
   test('REQ-FE-12: la cantidad nunca supera el stock conocido', () => {
     const { result } = renderCart()
     act(() => result.current.add(rtx, 3))
-    let added
-    act(() => {
-      added = result.current.add(rtx, 3)
-    })
-    expect(added).toBe(1)
+    act(() => result.current.add(rtx, 3))
     expect(result.current.items).toEqual([{ productId: 8, quantity: 4 }])
   })
 
@@ -94,11 +84,7 @@ describe('REQ-FE-12: carrito en el navegador', () => {
 
   test('REQ-FE-12: un producto agotado no se añade', () => {
     const { result } = renderCart()
-    let added
-    act(() => {
-      added = result.current.add({ ...zelda, stock: 0 })
-    })
-    expect(added).toBe(0)
+    act(() => result.current.add({ ...zelda, stock: 0 }))
     expect(result.current.items).toEqual([])
   })
 

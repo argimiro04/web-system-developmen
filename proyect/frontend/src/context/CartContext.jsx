@@ -35,28 +35,24 @@ export function CartProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
   }, [items])
 
-  /**
-   * Añade `quantity` unidades sin pasar de 10 por línea ni del stock del producto.
-   * Devuelve cuántas se han añadido de verdad (0 si ya estaba al máximo o está agotado).
-   */
-  const add = useCallback(
-    (product, quantity = 1) => {
-      const current = items.find((i) => i.productId === product.id)?.quantity ?? 0
-      const limit = Math.min(MAX_PER_LINE, product.stock)
-      const added = Math.max(0, Math.min(quantity, limit - current))
-      if (added === 0) return 0
-      setItems((list) =>
-        current
-          ? list.map((i) => (i.productId === product.id ? { ...i, quantity: i.quantity + added } : i))
-          : [...list, { productId: product.id, quantity: added }],
-      )
-      return added
-    },
-    [items],
-  )
+  /** Añade `quantity` unidades sin pasar de 10 por línea ni del stock del producto. */
+  const add = useCallback((product, quantity = 1) => {
+    setItems((list) => {
+      const current = list.find((i) => i.productId === product.id)?.quantity ?? 0
+      const next = Math.min(current + quantity, MAX_PER_LINE, product.stock)
+      if (next <= current) return list
+      return current
+        ? list.map((i) => (i.productId === product.id ? { ...i, quantity: next } : i))
+        : [...list, { productId: product.id, quantity: next }]
+    })
+  }, [])
 
   const setQuantity = useCallback((productId, quantity) => {
-    setItems((list) => list.map((i) => (i.productId === productId ? { ...i, quantity: clamp(quantity) } : i)))
+    setItems((list) =>
+      quantity <= 0
+        ? list.filter((i) => i.productId !== productId)
+        : list.map((i) => (i.productId === productId ? { ...i, quantity: clamp(quantity) } : i)),
+    )
   }, [])
 
   const remove = useCallback((productId) => {

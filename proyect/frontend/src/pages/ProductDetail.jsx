@@ -4,7 +4,7 @@ import * as productsApi from '../api/products.js'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Loading from '../components/Loading.jsx'
 import ProductImage from '../components/ProductImage.jsx'
-import QuantitySelect from '../components/QuantitySelect.jsx'
+import QuantitySelect, { MAX_PER_LINE } from '../components/QuantitySelect.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useRequest } from '../hooks/useRequest.js'
 import { findCategory } from '../utils/categories.js'
@@ -32,13 +32,18 @@ export default function ProductDetail() {
 function ProductView({ product }) {
   const [quantity, setQuantity] = useState(1)
   const [message, setMessage] = useState('')
-  const { add } = useCart()
+  const { items, add } = useCart()
   const category = findCategory(product.category)
   const soldOut = product.stock === 0
 
   function handleAdd() {
-    const added = add(product, quantity)
-    setMessage(added > 0 ? 'Añadido al carrito' : 'Ya tienes en el carrito el máximo disponible de este producto')
+    const inCart = items.find((i) => i.productId === product.id)?.quantity ?? 0
+    if (inCart >= Math.min(MAX_PER_LINE, product.stock)) {
+      setMessage('Ya tienes en el carrito el máximo disponible de este producto')
+      return
+    }
+    add(product, quantity)
+    setMessage('Añadido al carrito')
   }
 
   return (
