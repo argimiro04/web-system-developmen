@@ -1,0 +1,52 @@
+# Peticiones de ejemplo (extensión REST Client de VS Code: "Send Request" encima de cada una).
+# 1) Registra un usuario, 2) haz login y copia el token en @token, 3) prueba el CRUD.
+
+@api = http://localhost:3000/api
+@token = pega-aqui-el-token-del-login
+
+### Registro
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "email": "ana@example.com", "password": "Secreta123" }
+
+### Login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "ana@example.com", "password": "Secreta123" }
+
+### Listar mis juegos
+GET {{api}}/games
+Authorization: Bearer {{token}}
+
+### Crear un juego
+POST {{api}}/games
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Hollow Knight", "platform": "PC" }
+
+### Ver un juego
+GET {{api}}/games/1
+Authorization: Bearer {{token}}
+
+### Editar un juego
+PUT {{api}}/games/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Hollow Knight", "platform": "Switch", "status": "terminado" }
+
+### Borrar un juego
+DELETE {{api}}/games/1
+Authorization: Bearer {{token}}
+
+### Sin token: 401
+GET {{api}}/games
+
+### Contraseña débil: 400
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "email": "luis@example.com", "password": "1234" }
