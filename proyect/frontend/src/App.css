@@ -1,0 +1,5 @@
+/* Estilos de toda la app (un solo archivo). */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
