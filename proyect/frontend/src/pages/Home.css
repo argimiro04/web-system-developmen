@@ -1,0 +1,52 @@
+/* Página de inicio (REQ-FE-02): bienvenida y una tarjeta-enlace por sección.
+   Las tarjetas van una debajo de otra en móvil y en tres columnas cuando hay sitio. */
+
+.home {
+  max-width: 60rem;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.home__intro {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.home__sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.home__section:hover {
+  border-color: var(--accent);
+}
+
+.home__section-name {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.home__section-text {
+  color: var(--muted);
+}

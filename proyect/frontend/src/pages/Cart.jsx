@@ -59,7 +59,7 @@ export default function Cart() {
         <h1>Carrito</h1>
         {notice && <p className="notice">{notice}</p>}
         <p>Tu carrito está vacío</p>
-        <Link to="/">Ir al catálogo</Link>
+        <Link to="/">Volver al inicio</Link>
       </section>
     )
   }

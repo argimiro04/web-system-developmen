@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx'
 import AdminProducts from './pages/AdminProducts.jsx'
 import Cart from './pages/Cart.jsx'
 import Catalog from './pages/Catalog.jsx'
+import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Orders from './pages/Orders.jsx'
@@ -23,7 +24,7 @@ export default function App() {
       {/* tabIndex -1: el enlace de salto puede mover el foco aquí, sin añadir main al orden del Tab. */}
       <main id="contenido" className="page" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<Catalog />} />
+          <Route path="/" element={<Home />} />
           <Route path="/catalogo/:categoria" element={<Catalog />} />
           <Route path="/productos/:id" element={<ProductDetail />} />
           <Route path="/carrito" element={<Cart />} />

@@ -7,8 +7,6 @@ export const CATEGORIES = [
   { slug: 'componentes-pc', name: 'Componentes de PC' },
 ]
 
-export const DEFAULT_CATEGORY = 'videojuegos'
-
 export function findCategory(slug) {
   return CATEGORIES.find((category) => category.slug === slug) ?? null
 }

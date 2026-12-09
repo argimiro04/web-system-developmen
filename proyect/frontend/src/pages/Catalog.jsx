@@ -6,12 +6,12 @@ import Loading from '../components/Loading.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useRequest } from '../hooks/useRequest.js'
-import { DEFAULT_CATEGORY, findCategory } from '../utils/categories.js'
+import { findCategory } from '../utils/categories.js'
 import NotFound from './NotFound.jsx'
 
-// REQ-FE-10: productos de una pestaña. En `/` se muestra la pestaña por defecto.
+// REQ-FE-10: productos de una pestaña (/catalogo/:categoria).
 export default function Catalog() {
-  const { categoria = DEFAULT_CATEGORY } = useParams()
+  const { categoria } = useParams()
   const category = findCategory(categoria)
   const { data: products, error, loading, run } = useRequest(productsApi.list)
 

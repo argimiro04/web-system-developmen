@@ -1,17 +1,16 @@
-import { Link, useLocation, useMatch } from 'react-router-dom'
+import { Link, useMatch } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
-import { CATEGORIES, DEFAULT_CATEGORY } from '../utils/categories.js'
+import { CATEGORIES } from '../utils/categories.js'
 import './Navbar.css'
 
 // REQ-FE-02: pestañas del catálogo, carrito y enlaces según la sesión y el rol.
 export default function Navbar() {
   const { user, isAdmin, logout } = useAuth()
   const { cartCount } = useCart()
-  const { pathname } = useLocation()
   const tabMatch = useMatch('/catalogo/:categoria')
-  // En `/` se ve la pestaña por defecto, así que también se marca como activa.
-  const activeTab = tabMatch?.params.categoria ?? (pathname === '/' ? DEFAULT_CATEGORY : null)
+  // Pestaña activa: la de la URL /catalogo/:categoria (en el resto de páginas, ninguna).
+  const activeTab = tabMatch?.params.categoria ?? null
 
   return (
     <header className="site-header">
