@@ -46,6 +46,37 @@ cp .env.example .env      # en Windows: copy .env.example .env
 npm run dev               # app en http://localhost:5173
 ```
 
+Con el backend y el frontend arrancados, abre http://localhost:5173, crea una cuenta en **Registro**, inicia sesión y añade tus juegos.
+
+Otros comandos del frontend: `npm run build` (versión de producción en `dist/`) y `npm run lint` (revisión del código con oxlint).
+
+### Páginas del frontend
+
+| Ruta | Página |
+|---|---|
+| `/login` | Inicio de sesión |
+| `/register` | Registro |
+| `/` | Mi lista de juegos (protegida: sin sesión redirige a `/login`) |
+| cualquier otra | Página no encontrada |
+
+## Estructura
+
+```
+proyect/
+├── backend/
+│   ├── index.js        # servidor Express: middlewares, rutas de juegos y manejo de errores
+│   ├── auth.js         # registro, login y middleware JWT
+│   ├── db.js           # conexión a SQLite y creación de tablas
+│   ├── schema.sql      # esquema de la base de datos
+│   └── requests.http   # peticiones de ejemplo
+└── frontend/src/
+    ├── main.jsx        # rutas (React Router)
+    ├── api.js          # llamadas a la API, token y validación
+    ├── Login.jsx, Register.jsx
+    ├── Games.jsx       # CRUD de juegos
+    └── App.css
+```
+
 ## Variables de entorno
 
 **Backend** (`backend/.env`)
@@ -124,3 +155,11 @@ Un `Game` tiene esta forma:
 **Otros detalles:**
 - El token caduca a la hora. No hay endpoint de logout: el frontend borra el token.
 - Un juego de otro usuario responde `404`, igual que uno que no existe.
+
+## Seguridad
+
+- Contraseñas cifradas con scrypt y sal aleatoria; comparación en tiempo constante.
+- JWT firmado con HS256 y caducidad de 1 hora; el secreto solo está en `.env`.
+- Consultas parametrizadas en todas las operaciones (sin inyección SQL).
+- Cada consulta de juegos filtra por `user_id`, así que nadie accede a datos de otro usuario.
+- CORS limitado al origen del frontend, cuerpo de las peticiones limitado a 10 KB y errores sin trazas internas.
