@@ -1,7 +1,7 @@
 # 05 — Frontend (Vite + React)
 
 Peso en la nota: frontend (2 puntos). Responsable: Alfredo. Esta spec es el contrato con el backend.
-Estado: **Aprobada** (2026-12-07).
+Estado: **Aprobada** (2026-12-07). Cambio aprobado el 2026-12-09: `/` pasa a ser una página de inicio.
 
 Tienda online de videojuegos, consolas y componentes de PC (ver [docs/arquitectura.md](../docs/arquitectura.md)).
 Cualquiera ve el catálogo y llena el carrito; para pagar (simulado) hay que iniciar sesión; el admin gestiona los productos.
@@ -10,7 +10,7 @@ Cualquiera ve el catálogo y llena el carrito; para pagar (simulado) hay que ini
 
 | Ruta | Página | Acceso |
 |---|---|---|
-| `/` | Catálogo (pestaña por defecto: `videojuegos`) | Público |
+| `/` | Inicio: bienvenida con un enlace a cada sección del catálogo | Público |
 | `/catalogo/:categoria` | Catálogo de una pestaña: `videojuegos`, `consolas`, `componentes-pc` | Público |
 | `/productos/:id` | Detalle de producto | Público |
 | `/carrito` | Carrito y botón "Pagar (simulado)" | Público (pagar exige sesión) |
@@ -55,9 +55,10 @@ Errores: siempre `{ error: { message, details?: [{ field, message }] } }` (REQ-A
 
 ### REQ-FE-02 [O] Varias vistas con enrutado en el cliente
 - Con React Router, las rutas de la tabla de vistas.
-- Dada una ruta que no existe, entonces se muestra la página 404 con un enlace al catálogo.
+- Dada `/`, entonces se muestra una página de bienvenida ("Bienvenido a Tienda Gamer") con un enlace a cada una de las 3 secciones del catálogo. El nombre de la tienda en la barra lleva a `/`.
+- Dada una ruta que no existe, entonces se muestra la página 404 con un enlace al inicio.
 - Dada `/catalogo/<slug desconocido>`, entonces se muestra la 404.
-- La barra de navegación muestra: pestañas del catálogo, carrito con el número de unidades, y según la sesión "Iniciar sesión / Registrarse" o "Mis pedidos / Salir" (y "Admin" solo si `role === 'admin'`).
+- La barra de navegación muestra: pestañas del catálogo, carrito con el número de unidades, y según la sesión "Iniciar sesión / Registrarse" o "Mis pedidos / Salir" (y "Admin" solo si `role === 'admin'`). La pestaña de la sección actual se marca como activa; en el inicio no hay ninguna activa.
 
 ### REQ-FE-03 [O] Rutas protegidas
 - Dado un usuario sin token (o con token caducado), cuando entra en `/pedidos` o `/admin`, entonces se le redirige a `/login`, y tras iniciar sesión vuelve a la página que pedía.
