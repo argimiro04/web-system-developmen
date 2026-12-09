@@ -81,6 +81,7 @@ form button { margin-top: 0.8rem; }
 
 button.secondary { color: var(--accent); background: #e0e7ff; }
 button.danger { background: var(--error); }
+button.success { background: #15803d; }
 
 /* Lista de juegos: en móvil, los botones bajan debajo del título. */
 .game-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }

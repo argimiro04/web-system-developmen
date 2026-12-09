@@ -32,10 +32,18 @@ export default function Games() {
   // READ: al entrar se pide la lista una vez ([] = solo al montar el componente).
   useEffect(() => {
     if (!getToken()) return
-    api('/games')
-      .then((data) => data && setGames(data.games))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
+    // useEffect no puede ser async directamente, así que se define la función dentro y se llama.
+    async function loadGames() {
+      try {
+        const data = await api('/games')
+        if (data) setGames(data.games)
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadGames()
   }, [])
 
   // Ruta protegida: sin token no se entra, se redirige a /login.
@@ -92,6 +100,20 @@ export default function Games() {
     setErrors({})
     setFormError('')
     document.getElementById('title').focus() // lleva al formulario, que está arriba
+  }
+
+  // Atajo para marcar un juego como terminado: es un UPDATE (PUT) que solo cambia el estado.
+  async function markFinished(game) {
+    setError('')
+    try {
+      const { game: updated } = await api(`/games/${game.id}`, {
+        method: 'PUT',
+        body: { title: game.title, platform: game.platform, status: 'terminado' },
+      })
+      setGames(games.map((g) => (g.id === updated.id ? updated : g)))
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   // DELETE: pide confirmación antes de borrar.
@@ -161,6 +183,11 @@ export default function Games() {
                   <p>{game.platform} · <span className={`status status--${game.status}`}>{STATUSES[game.status]}</span></p>
                 </div>
                 <div className="actions">
+                  {/* Solo se ofrece si el juego aún no está terminado. */}
+                  {game.status !== 'terminado' && (
+                    <button type="button" className="success" onClick={() => markFinished(game)}
+                      aria-label={`Marcar ${game.title} como terminado`}>✓ Terminado</button>
+                  )}
                   <button type="button" className="secondary" onClick={() => startEdit(game)}
                     aria-label={`Editar ${game.title}`}>Editar</button>
                   <button type="button" className="danger" onClick={() => handleDelete(game)}
