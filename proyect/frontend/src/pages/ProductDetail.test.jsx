@@ -60,7 +60,7 @@ describe('REQ-FE-11: detalle de producto', () => {
     async (route) => {
       renderWithProviders(routes, { route })
       expect(await screen.findByRole('heading', { name: 'Producto no encontrado' })).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: 'Volver al catálogo' })).toHaveAttribute('href', '/')
+      expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
     },
   )
 

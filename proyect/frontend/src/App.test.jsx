@@ -10,7 +10,8 @@ function nav() {
 
 describe('REQ-FE-02: rutas de la app', () => {
   test.each([
-    ['/', 'Videojuegos'],
+    ['/', 'Bienvenido a Tienda Gamer'],
+    ['/catalogo/videojuegos', 'Videojuegos'],
     ['/catalogo/consolas', 'Consolas'],
     ['/catalogo/componentes-pc', 'Componentes de PC'],
     ['/productos/5', 'PlayStation 5 Digital Edition'],
@@ -45,7 +46,7 @@ describe('REQ-FE-02: rutas de la app', () => {
     async (route) => {
       renderApp({ route })
       expect(await screen.findByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: 'Volver al catálogo' })).toHaveAttribute('href', '/')
+      expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
     },
   )
 })
@@ -64,7 +65,7 @@ describe('REQ-FE-02: barra de navegación', () => {
 
   test.each([
     ['/catalogo/consolas', 'Consolas'],
-    ['/', 'Videojuegos'],
+    ['/catalogo/videojuegos', 'Videojuegos'],
   ])('REQ-FE-02: en %s la pestaña activa es %s', (route, tab) => {
     renderApp({ route })
     expect(nav().getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page')

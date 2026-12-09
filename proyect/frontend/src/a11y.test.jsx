@@ -5,7 +5,8 @@ import { loginAs, renderApp } from './test/helpers.jsx'
 
 // REQ-FE-16: comprobaciones de accesibilidad comunes a todas las páginas.
 const pages = [
-  { route: '/', heading: 'Videojuegos' },
+  { route: '/', heading: 'Bienvenido a Tienda Gamer' },
+  { route: '/catalogo/videojuegos', heading: 'Videojuegos' },
   { route: '/catalogo/componentes-pc', heading: 'Componentes de PC' },
   { route: '/productos/1', heading: 'The Legend of Zelda: Tears of the Kingdom' },
   { route: '/carrito', heading: 'Carrito', cart: [{ productId: 1, quantity: 1 }], waitFor: 'Pagar (simulado)' },

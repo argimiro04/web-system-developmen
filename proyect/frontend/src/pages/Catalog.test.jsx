@@ -7,7 +7,6 @@ import { renderWithProviders } from '../test/helpers.jsx'
 import Catalog from './Catalog.jsx'
 
 const routes = [
-  <Route key="home" path="/" element={<Catalog />} />,
   <Route key="tab" path="/catalogo/:categoria" element={<Catalog />} />,
 ]
 
@@ -29,8 +28,8 @@ describe('REQ-FE-10: catálogo por pestañas', () => {
     expect(screen.queryByRole('heading', { name: 'The Legend of Zelda: Tears of the Kingdom' })).not.toBeInTheDocument()
   })
 
-  test('REQ-FE-10: en / se muestra la pestaña de videojuegos', async () => {
-    renderWithProviders(routes, { route: '/' })
+  test('REQ-FE-10: en /catalogo/videojuegos se muestra la pestaña de videojuegos', async () => {
+    renderWithProviders(routes, { route: '/catalogo/videojuegos' })
     expect(await screen.findByRole('heading', { name: 'The Legend of Zelda: Tears of the Kingdom' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Videojuegos' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'PlayStation 5 Digital Edition' })).not.toBeInTheDocument()
@@ -66,7 +65,7 @@ describe('REQ-FE-10: catálogo por pestañas', () => {
   test('REQ-FE-02: una pestaña desconocida muestra la 404', async () => {
     renderWithProviders(routes, { route: '/catalogo/xxx' })
     expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Volver al catálogo' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
   })
 })
 
