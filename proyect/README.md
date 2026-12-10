@@ -48,7 +48,7 @@ npm run dev               # app en http://localhost:5173
 
 Con el backend y el frontend arrancados, abre http://localhost:5173, crea una cuenta en **Registro**, inicia sesión y añade tus juegos.
 
-Otros comandos del frontend: `npm run build` (versión de producción en `dist/`) y `npm run lint` (revisión del código con oxlint).
+Otros comandos del frontend: `npm run build` (versión de producción en `dist/`) y `npm run lint` (revisión del código con ESLint).
 
 ### Páginas del frontend
 
