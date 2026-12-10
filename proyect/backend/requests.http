@@ -1,8 +1,8 @@
 # Peticiones de ejemplo (extensión REST Client de VS Code: "Send Request" encima de cada una).
-# 1) Registra un usuario, 2) haz login y copia el token en @token, 3) prueba el CRUD.
+# 1) Registra un usuario, 2) haz login (el token se guarda solo en @token), 3) prueba el CRUD.
 
 @api = http://localhost:3000/api
-@token = pega-aqui-el-token-del-login
+@token = {{login.response.body.token}}
 
 ### Registro
 POST {{api}}/auth/register
@@ -11,6 +11,7 @@ Content-Type: application/json
 { "email": "ana@example.com", "password": "Secreta123" }
 
 ### Login
+# @name login
 POST {{api}}/auth/login
 Content-Type: application/json
 
