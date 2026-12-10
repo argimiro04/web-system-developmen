@@ -1,0 +1,63 @@
+# Peticiones de prueba del ejercicio 07 (extensión REST Client de VS Code).
+# Antes: cp .env.example .env y npm run dev. Los usuarios viven en memoria:
+# si reinicias el servidor hay que volver a registrarse.
+
+@baseUrl = http://localhost:3000
+
+### Registro válido → 201 { id, username }
+POST {{baseUrl}}/signup
+Content-Type: application/json
+
+{ "username": "alice", "password": "password123" }
+
+### Mismo usuario otra vez → 409 { "error": "username already taken" }
+POST {{baseUrl}}/signup
+Content-Type: application/json
+
+{ "username": "alice", "password": "password123" }
+
+### Username demasiado corto → 400
+POST {{baseUrl}}/signup
+Content-Type: application/json
+
+{ "username": "al", "password": "password123" }
+
+### Contraseña demasiado corta → 400
+POST {{baseUrl}}/signup
+Content-Type: application/json
+
+{ "username": "bob", "password": "short" }
+
+### Login correcto → 200 { token, username }
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "username": "alice", "password": "password123" }
+
+### Contraseña incorrecta → 401
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "username": "alice", "password": "wrongwrong" }
+
+### Usuario inexistente → 401 (mismo mensaje que arriba)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "username": "nadie", "password": "password123" }
+
+### Perfil con token válido → 200 { id, username }
+GET {{baseUrl}}/profile
+Authorization: Bearer {{login.response.body.token}}
+
+### Sin token → 401
+GET {{baseUrl}}/profile
+
+### Token basura → 401
+GET {{baseUrl}}/profile
+Authorization: Bearer abc.def.ghi
+
+### Token sin firmar (alg "none", el ataque de las diapositivas) → 401
+GET {{baseUrl}}/profile
+Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiJ9.
