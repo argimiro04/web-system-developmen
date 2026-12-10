@@ -77,6 +77,10 @@ proyect/
     └── App.css
 ```
 
+## Pruebas
+
+En [`backend/requests.http`](backend/requests.http) hay peticiones para probar todos los endpoints y los casos de error (sin token, acceso a juegos de otro usuario, contraseña débil) con la extensión REST Client de VS Code. Lanza primero "Login": el token se guarda solo para el resto de peticiones.
+
 ## Variables de entorno
 
 **Backend** (`backend/.env`)
